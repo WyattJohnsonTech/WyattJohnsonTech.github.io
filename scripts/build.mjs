@@ -31,50 +31,52 @@ function slugOrDerived(project) {
         .replace(/--+/g, '-');
 }
 
-function socialIcon(key) {
+function socialIcon(key, sizeClass = 'h-5 w-5') {
     switch (key) {
         case 'github':
-            return `<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 016 0C17.3 5.1 18.3 5.4 18.3 5.4c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>`;
+            return `<svg class="${sizeClass}" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 016 0C17.3 5.1 18.3 5.4 18.3 5.4c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>`;
         case 'linkedin':
-            return `<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>`;
+            return `<svg class="${sizeClass}" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>`;
         case 'credly':
-            return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            return `<svg class="${sizeClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
         case 'x':
-            return `<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>`;
+            return `<svg class="${sizeClass === 'h-5 w-5' ? 'h-4 w-4' : sizeClass}" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>`;
         case 'discord':
-            return `<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.6 12.6 0 00-.617-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127c-.598.349-1.225.645-1.873.891a.076.076 0 00-.04.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.029 19.84 19.84 0 006.002-3.03.077.077 0 00.032-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.029zM8.02 15.331c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419z"/></svg>`;
+            return `<svg class="${sizeClass}" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.6 12.6 0 00-.617-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127c-.598.349-1.225.645-1.873.891a.076.076 0 00-.04.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.029 19.84 19.84 0 006.002-3.03.077.077 0 00.032-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.029zM8.02 15.331c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419z"/></svg>`;
         case 'dustbowl':
-            return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            return `<svg class="${sizeClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
         default:
-            return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/></svg>`;
+            return `<svg class="${sizeClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/></svg>`;
     }
 }
 
-function renderSocialLinks({ variant = 'icons', className = '' } = {}) {
-    if (variant === 'cards') {
+function renderSocialLinks({ variant = 'icons', className = '', items = data.socials } = {}) {
+    if (variant === 'strip') {
         return `
-    <div class="grid gap-px border border-brand-line bg-brand-line sm:grid-cols-2 ${className}">
-        ${data.socials.map(s => `
+    <div class="grid gap-px border border-brand-line bg-brand-line sm:grid-cols-2 lg:grid-cols-4 ${className}">
+        ${items.map(s => `
             <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener"
-               class="group flex min-w-0 items-start gap-3 bg-brand-card/70 p-4 transition-colors hover:bg-brand-card">
-                <span class="mt-0.5 shrink-0 text-brand-accent" aria-hidden="true">
-                    ${socialIcon(s.icon)}
-                </span>
-                <span class="min-w-0 flex-1">
-                    <span class="block font-heading text-sm font-semibold text-white group-hover:text-brand-accent">${escapeHtml(s.name)}</span>
-                    ${s.handle ? `<span class="mt-0.5 block font-mono text-[11px] text-slate-400">${escapeHtml(s.handle)}</span>` : ''}
-                    ${s.blurb ? `<span class="mt-1.5 block text-xs leading-relaxed text-slate-400">${escapeHtml(s.blurb)}</span>` : ''}
-                </span>
-                <svg class="ml-auto mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+               class="group flex min-w-0 flex-col justify-between bg-brand-card/75 p-5 transition-colors hover:bg-brand-card">
+                <div>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="inline-flex items-center gap-2.5 font-heading text-base font-semibold text-white transition-colors group-hover:text-brand-accent">
+                            <span class="shrink-0 text-brand-accent" aria-hidden="true">${socialIcon(s.icon)}</span>
+                            <span>${escapeHtml(s.name)}</span>
+                        </span>
+                        <svg class="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    </div>
+                    ${s.blurb ? `<p class="mt-2.5 text-xs leading-relaxed text-slate-400">${escapeHtml(s.blurb)}</p>` : ''}
+                </div>
+                ${s.handle ? `<span class="mt-4 block border-t border-brand-line pt-2.5 font-mono text-[11px] text-slate-400 transition-colors group-hover:text-slate-300">${escapeHtml(s.handle)}</span>` : ''}
             </a>`).join('')}
     </div>`;
     }
 
     return `
-    <div class="flex items-center gap-1 ${className}">
-        ${data.socials.map(s => `
+    <div class="flex flex-wrap items-center gap-1 ${className}">
+        ${items.map(s => `
             <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" title="${escapeHtml(s.name)}" aria-label="${escapeHtml(s.name)}"
-               class="grid h-9 w-9 place-items-center text-slate-400 transition-colors hover:text-brand-accent">
+               class="grid h-10 w-10 place-items-center text-slate-400 transition-colors hover:bg-white/[0.04] hover:text-brand-accent">
                 ${socialIcon(s.icon)}
             </a>`).join('')}
     </div>`;
@@ -112,27 +114,30 @@ function projectLinkIcon(key) {
     }
 }
 
-function renderProjectCard(project, extraClass = '') {
-    const cardClass = `group relative flex h-full min-w-0 flex-col border border-brand-line bg-brand-card/70 p-5 transition-colors duration-200 hover:border-brand-accent/50 hover:bg-brand-card ${extraClass}`.trim();
+function renderProjectCard(project, { extraClass = '', headingTag = 'h3' } = {}) {
+    const cardClass = `group relative flex h-full min-w-0 flex-col border border-brand-line bg-brand-card/75 p-5 transition-colors duration-200 hover:border-brand-accent/50 hover:bg-brand-card ${extraClass}`.trim();
     const hasDetail = Boolean(project.detail);
     const modalId = `project-${slugOrDerived(project)}`;
 
     function renderInner(mode) {
         return `
-        <div class="flex items-baseline justify-between gap-3">
-            <h3 class="font-heading text-base font-semibold text-white transition-colors group-hover:text-brand-accent">${escapeHtml(project.name)}</h3>
+        <div class="flex items-start justify-between gap-3">
+            <${headingTag} class="font-heading text-[17px] font-semibold leading-snug text-white transition-colors group-hover:text-brand-accent">${escapeHtml(project.name)}</${headingTag}>
             ${project.badgeText
-                ? `<span class="shrink-0 font-mono text-[11px] uppercase tracking-wider text-brand-accent">${escapeHtml(project.badgeText)}</span>`
-                : `<span class="shrink-0 font-mono text-[11px] text-slate-400">${escapeHtml(project.category)}</span>`}
+                ? `<span class="mt-0.5 shrink-0 border border-brand-accent/35 bg-brand-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-accent">${escapeHtml(project.badgeText)}</span>`
+                : ''}
         </div>
 
-        <p class="mt-1 text-sm text-slate-300">${escapeHtml(project.tagline)}</p>
+        <p class="mt-1 text-sm font-medium text-slate-200">${escapeHtml(project.tagline)}</p>
         <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">${escapeHtml(project.description)}</p>
 
-        <div class="mt-4 flex min-w-0 items-center justify-between gap-3 border-t border-brand-line pt-3">
-            ${project.tech && project.tech.length > 0
-                ? `<span class="min-w-0 flex-1 truncate font-mono text-xs text-slate-400">${escapeHtml(project.tech.slice(0, 4).join(' · '))}</span>`
-                : `<span></span>`}
+        ${project.tech && project.tech.length > 0 ? `
+        <div class="mt-4 flex flex-wrap gap-1.5">
+            ${project.tech.map(t => `<span class="border border-brand-line bg-brand-darker/80 px-2 py-0.5 font-mono text-[11px] text-slate-300 whitespace-nowrap">${escapeHtml(t)}</span>`).join('')}
+        </div>` : ''}
+
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-brand-line pt-3">
+            <span class="font-mono text-[11px] text-slate-400">${escapeHtml(project.category)}</span>
             ${mode === 'detail'
                 ? `<span class="shrink-0 font-mono text-xs font-medium text-brand-accent transition-colors group-hover:text-brand-accent-hover">Architecture →</span>`
                 : mode === 'link'
@@ -159,13 +164,13 @@ function renderProjectCard(project, extraClass = '') {
         </div>
 
         <div class="max-h-[68vh] space-y-6 overflow-y-auto p-6">
-            ${d.overview ? `<p class="text-sm leading-relaxed text-slate-300">${escapeHtml(d.overview)}</p>` : ''}
+            ${d.overview ? `<p class="max-w-3xl text-sm leading-relaxed text-slate-300">${escapeHtml(d.overview)}</p>` : ''}
 
             ${d.stats && d.stats.length > 0 ? `
                 <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     ${d.stats.map(s => `
                         <div class="border border-brand-line bg-brand-darker px-4 py-3 text-center">
-                            <p class="font-heading text-xl font-bold text-white">${escapeHtml(s.value)}</p>
+                            <p class="font-heading text-xl font-bold text-white tabular-nums">${escapeHtml(s.value)}</p>
                             <p class="mt-0.5 text-xs text-slate-400">${escapeHtml(s.label)}</p>
                         </div>`).join('')}
                 </div>` : ''}
@@ -178,24 +183,21 @@ function renderProjectCard(project, extraClass = '') {
 
             ${d.architectureTopology ? `
                 <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <h4 class="font-heading text-xs font-semibold uppercase tracking-wide text-brand-accent">Infrastructure Topology</h4>
-                        <span class="font-mono text-[10px] uppercase text-slate-400">manifest // live</span>
-                    </div>
-                    <div class="overflow-x-auto border border-brand-line bg-brand-darker p-4 shadow-inner">
+                    <h4 class="font-heading text-sm font-semibold text-white">Infrastructure topology</h4>
+                    <div class="overflow-x-auto border border-brand-line bg-brand-darker p-4">
                         <pre class="font-mono text-[11px] leading-tight text-brand-accent/90">${escapeHtml(d.architectureTopology)}</pre>
                     </div>
                 </div>` : ''}
 
             ${(d.sections || []).map(sec => `
                 <div>
-                    <h4 class="font-heading text-xs font-semibold uppercase tracking-wide text-brand-accent">${escapeHtml(sec.heading)}</h4>
-                    ${sec.body ? `<p class="mt-2 text-sm leading-relaxed text-slate-400">${escapeHtml(sec.body)}</p>` : ''}
+                    <h4 class="font-heading text-sm font-semibold text-white">${escapeHtml(sec.heading)}</h4>
+                    ${sec.body ? `<p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(sec.body)}</p>` : ''}
                     ${sec.items && sec.items.length > 0 ? `
                         <ul class="mt-2 space-y-1.5">
                             ${sec.items.map(it => `
-                                <li class="flex gap-2 text-sm text-slate-400">
-                                    <svg class="mt-1 h-3 w-3 shrink-0 text-brand-accent" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                <li class="flex gap-2.5 text-sm text-slate-300">
+                                    <svg class="mt-1 h-3.5 w-3.5 shrink-0 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
                                     <span>${escapeHtml(it)}</span>
                                 </li>`).join('')}
                         </ul>` : ''}
@@ -203,9 +205,9 @@ function renderProjectCard(project, extraClass = '') {
         </div>
 
         ${d.links && d.links.length > 0 ? `
-            <div class="flex flex-wrap gap-2 border-t border-brand-line p-6">
+            <div class="flex flex-wrap gap-2.5 border-t border-brand-line p-6">
                 ${d.links.map(l => `
-                    <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 border border-brand-line bg-brand-darker px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
+                    <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-brand-line bg-brand-darker px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
                         ${projectLinkIcon(l.icon)}
                         ${escapeHtml(l.label)}
                     </a>`).join('')}
@@ -223,7 +225,7 @@ function renderProjectCard(project, extraClass = '') {
 
         <div id="modal-${escapeHtml(modalId)}" role="dialog" aria-modal="true" aria-labelledby="title-${escapeHtml(modalId)}"
              class="fixed inset-0 z-[60] hidden items-start justify-center overflow-y-auto p-4 peer-checked:flex sm:p-6">
-            <label for="${escapeHtml(modalId)}" role="button" tabindex="0" class="fixed inset-0 cursor-pointer bg-black/70 backdrop-blur-sm" aria-label="Close details"></label>
+            <label for="${escapeHtml(modalId)}" role="button" tabindex="0" class="fixed inset-0 cursor-pointer bg-black/75 backdrop-blur-sm" aria-label="Close details"></label>
             <div class="relative z-10 my-6 w-full min-w-0 max-w-5xl xl:max-w-6xl border border-brand-line bg-brand-card shadow-2xl shadow-black/80">
                 ${renderModalContent(project.detail)}
             </div>
@@ -322,46 +324,43 @@ const jsonLd = JSON.stringify({
 }, null, 4);
 
 const globalStyles = `
-        body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
-        ::selection { background: rgba(56,189,248,0.30); }
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            color-scheme: dark;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 163, 184, 0.24) #070a11;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            caret-color: #38bdf8;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            text-wrap: balance;
+        }
+        p, li, dd {
+            text-wrap: pretty;
+        }
+        a {
+            text-underline-offset: 4px;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        ::selection {
+            background: rgba(56, 189, 248, 0.30);
+            color: #ffffff;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #070a11; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
         a:focus-visible, button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible {
             outline: 2px solid #38bdf8;
             outline-offset: 2px;
         }
-        .animate-fade-in-up { animation: fadeInUp 0.35s ease-out forwards; opacity: 0; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-delay-100 { animation-delay: 0.10s; }
-        .animate-delay-200 { animation-delay: 0.20s; }
-        .animate-delay-300 { animation-delay: 0.30s; }
-        .animate-delay-400 { animation-delay: 0.40s; }
-        @media (prefers-reduced-motion: reduce) {
-            .animate-fade-in-up { animation: none; opacity: 1; transform: none; }
-            .term-cursor { animation: none; }
-            .animate-ping { animation: none; }
-        }
-        .animate-marquee {
-            animation: marquee 44s linear infinite;
-            will-change: transform;
-        }
-        .marquee-pause:hover .animate-marquee {
-            animation-play-state: paused;
-        }
-        @keyframes marquee {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
-        }
-        .term-cursor { animation: blink 1.1s steps(1) infinite; }
-        @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
         .prose table { display: block; overflow-x: auto; }
         .prose pre { overflow-x: auto; }
-
-        .bg-grid-pattern {
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
 
         /* ─── Executive Print Stylesheet (Clean 2-Page Executive/CIO Resume) ─── */
         #executive-print-resume {
@@ -392,7 +391,7 @@ const globalStyles = `
                 print-color-adjust: exact !important;
             }
 
-            body > div, .min-h-full, #main-content, .bg-grid-pattern {
+            body > div, .min-h-full, #main-content {
                 background: #ffffff !important;
                 background-color: #ffffff !important;
                 background-image: none !important;
@@ -407,7 +406,6 @@ const globalStyles = `
 
             #site-header, #site-footer, header#site-header, footer#site-footer,
             nav, .print\\:hidden, #resume-screen-view,
-            #cmd-palette-backdrop, #cluster-health-beacon, .marquee-pause,
             #nav-toggle, #nav-toggle-btn {
                 display: none !important;
             }
@@ -545,7 +543,7 @@ const globalStyles = `
                 line-height: 1.42 !important;
                 color: #1e293b !important;
                 margin: 0 !important;
-                text-align: justify !important;
+                text-align: left !important;
             }
 
             .exec-skills-taxonomy {
@@ -800,6 +798,14 @@ function renderLayout({ title, description, ogTitle, ogDescription, canonicalPat
     <meta name="twitter:image" content="${escapeHtml(`${data.baseUrl}/images/og.jpg`)}" />
     <meta name="twitter:image:alt" content="Wyatt Johnson — Infrastructure &amp; Automation Engineer" />`;
 
+    const isContactActive = activeRoute === '/contact/';
+    const contactDesktopClasses = isContactActive
+        ? 'border border-brand-accent bg-brand-accent/15 px-3.5 py-1.5 text-sm font-semibold text-brand-accent transition-colors hover:bg-brand-accent/25'
+        : 'border border-brand-accent bg-brand-accent px-3.5 py-1.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover';
+    const contactMobileClasses = isContactActive
+        ? 'block border border-brand-accent bg-brand-accent/15 px-3 py-2 text-center text-sm font-semibold text-brand-accent'
+        : 'block border border-brand-accent bg-brand-accent px-3 py-2 text-center text-sm font-semibold text-brand-darker';
+
     return `<!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
@@ -898,7 +904,7 @@ ${jsonLd}
                     </li>`;
                     }).join('')}
                     <li class="ml-2">
-                        <a href="/contact/" class="border border-brand-accent bg-brand-accent px-3.5 py-1.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
+                        <a href="/contact/"${isContactActive ? ' aria-current="page"' : ''} class="${contactDesktopClasses}">
                             Contact
                         </a>
                     </li>
@@ -907,13 +913,16 @@ ${jsonLd}
 
             <div id="mobile-menu" class="hidden peer-checked:block md:!hidden pb-4">
                 <ul class="space-y-1">
-                    ${data.nav.map(item => `
+                    ${data.nav.map(item => {
+                        const isActive = !item.external && activeRoute === item.href;
+                        return `
                     <li>
-                        <a href="${escapeHtml(item.href)}"${item.external ? ' target="_blank" rel="noopener"' : ''}
-                           class="block px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">${escapeHtml(item.label)}${item.external ? ' ↗' : ''}</a>
-                    </li>`).join('')}
+                        <a href="${escapeHtml(item.href)}"${item.external ? ' target="_blank" rel="noopener"' : ''}${isActive ? ' aria-current="page"' : ''}
+                           class="block px-3 py-2.5 text-sm font-medium ${isActive ? 'text-brand-accent bg-white/[0.03]' : 'text-slate-300'} hover:bg-white/5 hover:text-white">${escapeHtml(item.label)}${item.external ? ' ↗' : ''}</a>
+                    </li>`;
+                    }).join('')}
                     <li class="pt-1">
-                        <a href="/contact/" class="block border border-brand-accent bg-brand-accent px-3 py-2 text-center text-sm font-semibold text-brand-darker">Contact</a>
+                        <a href="/contact/"${isContactActive ? ' aria-current="page"' : ''} class="${contactMobileClasses}">Contact</a>
                     </li>
                 </ul>
             </div>
@@ -929,9 +938,9 @@ ${jsonLd}
     <footer id="site-footer" class="border-t border-brand-line bg-brand-darker print:hidden">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6">
             <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-                <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-400 sm:justify-start">
-                    <span>© ${currentYear} ${escapeHtml(data.name)} · ${escapeHtml(data.location)}</span>
-                    <span class="text-slate-600" aria-hidden="true">·</span>
+                <div class="flex flex-col items-center gap-1.5 text-xs text-slate-400 sm:flex-row sm:flex-wrap sm:gap-x-3 sm:gap-y-1">
+                    <span class="tabular-nums">© ${currentYear} ${escapeHtml(data.name)} · ${escapeHtml(data.location)}</span>
+                    <span class="hidden sm:inline text-slate-600" aria-hidden="true">·</span>
                     <a href="https://uptime.dustbowl.games" target="_blank" rel="noopener"
                        class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400 transition-colors hover:text-brand-accent">
                         <span class="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
@@ -952,8 +961,8 @@ ${jsonLd}
 function renderHomePage() {
     const content = `
 <!-- ─── Hero ─────────────────────────────────────────────────── -->
-<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <div class="grid items-center gap-8 lg:grid-cols-[1fr_260px]">
+<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="grid items-center gap-8 lg:grid-cols-[1fr_264px]">
         <div class="min-w-0">
             <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 ${escapeHtml(data.name)}
@@ -966,14 +975,17 @@ function renderHomePage() {
                 ${escapeHtml(data.tagline)}
             </p>
 
-            <div class="mt-5 flex flex-wrap items-center gap-3">
-                <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Systems_Infrastructure_Engineer_Resume.pdf" class="bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
+            <div class="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Systems_Infrastructure_Engineer_Resume.pdf"
+                   class="col-span-2 inline-flex min-h-[42px] items-center justify-center bg-brand-accent px-5 py-2.5 text-center text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
                     Download Executive PDF
                 </a>
-                <a href="/resume/" class="border border-brand-line bg-brand-card px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
+                <a href="/resume/"
+                   class="inline-flex min-h-[42px] items-center justify-center border border-brand-line bg-brand-card px-4 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
                     View Resume
                 </a>
-                <a href="/portfolio/" class="border border-brand-line px-4 py-2 text-sm font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white">
+                <a href="/portfolio/"
+                   class="inline-flex min-h-[42px] items-center justify-center border border-brand-line px-4 py-2.5 text-center text-sm font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white">
                     Explore Systems
                 </a>
             </div>
@@ -984,8 +996,8 @@ function renderHomePage() {
         </div>
 
         <!-- Compact Portrait & Cluster Spec -->
-        <div class="w-56 sm:w-64 lg:w-full">
-            <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="260" height="280"
+        <div class="w-full max-w-[264px]">
+            <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="264" height="280"
                  class="w-full aspect-[4/4.2] border border-brand-line object-cover object-top" />
             <div class="flex items-center justify-between border-x border-b border-brand-line bg-brand-darker/80 px-3 py-2 font-mono text-[11px] text-slate-400">
                 <span>6-node RKE2 · Harvester</span>
@@ -999,7 +1011,7 @@ function renderHomePage() {
 <section class="border-t border-brand-line bg-brand-darker/40">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div class="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-start">
-            <div>
+            <div class="max-w-2xl">
                 <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">How I got here</h2>
                 <p class="mt-3 text-base leading-relaxed text-slate-300">${escapeHtml(data.shortBio)}</p>
                 <p class="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">${escapeHtml(data.localWork)}</p>
@@ -1008,21 +1020,21 @@ function renderHomePage() {
                 </a>
             </div>
 
-            <dl class="grid grid-cols-2 border border-brand-line bg-brand-card/40">
-                <div class="border-b border-r border-brand-line p-4">
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Based in</dt>
+            <dl class="grid grid-cols-2 border border-brand-line bg-brand-card/50">
+                <div class="border-b border-r border-brand-line p-4 sm:p-5">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Based in</dt>
                     <dd class="mt-1 font-heading text-base font-semibold text-white sm:text-lg">${escapeHtml(data.location)}</dd>
                 </div>
-                <div class="border-b border-brand-line p-4">
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Experience</dt>
-                    <dd class="mt-1 font-heading text-base font-semibold text-white sm:text-lg">7+ years</dd>
+                <div class="border-b border-brand-line p-4 sm:p-5">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Experience</dt>
+                    <dd class="mt-1 font-heading text-base font-semibold text-white tabular-nums sm:text-lg">7+ years</dd>
                 </div>
-                <div class="border-r border-brand-line p-4">
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Founded · 2024</dt>
+                <div class="border-r border-brand-line p-4 sm:p-5">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400 tabular-nums">Founded · 2024</dt>
                     <dd class="mt-1 font-heading text-base font-semibold text-white sm:text-lg">DustBowl.Games</dd>
                 </div>
-                <div class="p-4">
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Focus</dt>
+                <div class="p-4 sm:p-5">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Focus</dt>
                     <dd class="mt-1 font-heading text-base font-semibold text-white sm:text-lg">Cloud &amp; K8s</dd>
                 </div>
             </dl>
@@ -1033,7 +1045,7 @@ function renderHomePage() {
 <!-- ─── Featured Systems ─────────────────────────────────────── -->
 <section class="border-t border-brand-line">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div class="flex items-baseline justify-between gap-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Live platforms &amp; systems</h2>
             <a href="/portfolio/" class="shrink-0 text-sm font-semibold text-brand-accent hover:text-brand-accent-hover">All Systems &amp; Projects →</a>
         </div>
@@ -1053,11 +1065,11 @@ function renderHomePage() {
                 <p class="mt-2 font-mono text-xs text-slate-400">Hickory, NC &amp; Catawba County · Kubernetes · M365 · PowerShell · ~1 business day response</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-                <a href="/contact/" class="bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
+            <div class="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 shrink-0">
+                <a href="/contact/" class="inline-flex min-h-[42px] items-center justify-center bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
                     Get in Touch →
                 </a>
-                <a href="https://www.linkedin.com/in/wyatt-johnson-479342347/" target="_blank" rel="noopener" class="border border-brand-line bg-brand-card px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
+                <a href="https://www.linkedin.com/in/wyatt-johnson-479342347/" target="_blank" rel="noopener" class="inline-flex min-h-[42px] items-center justify-center border border-brand-line bg-brand-card px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
                     Connect on LinkedIn
                 </a>
             </div>
@@ -1108,7 +1120,7 @@ function renderResumePage() {
 
     const content = `
 <div id="resume-screen-view" class="print:hidden">
-<section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
     <!-- Header -->
     <div class="flex flex-col gap-5 border-b border-brand-line pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="flex min-w-0 items-center gap-4">
@@ -1120,20 +1132,20 @@ function renderResumePage() {
             </div>
         </div>
         <!-- Executive Actions Bar -->
-        <div class="flex shrink-0 flex-wrap items-center gap-2 print:hidden">
+        <div class="flex shrink-0 flex-wrap items-center gap-2.5 print:hidden">
             <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Systems_Infrastructure_Engineer_Resume.pdf"
-               class="inline-flex items-center gap-2 border border-brand-accent bg-brand-accent px-4 py-2 text-xs font-bold text-brand-darker transition-colors hover:bg-brand-accent-hover"
+               class="inline-flex min-h-[38px] items-center gap-2 border border-brand-accent bg-brand-accent px-4 py-2 text-xs font-bold text-brand-darker transition-colors hover:bg-brand-accent-hover"
                title="Download Verified Executive PDF">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 <span>Download Executive PDF</span>
             </a>
             <button type="button" onclick="window.print()"
-                    class="inline-flex items-center gap-1.5 border border-brand-line bg-brand-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white"
+                    class="inline-flex min-h-[38px] items-center gap-1.5 border border-brand-line bg-brand-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white"
                     title="Print Document">
                 <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 <span>Print</span>
             </button>
-            <a href="/contact/" class="shrink-0 border border-brand-line bg-brand-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white">
+            <a href="/contact/" class="inline-flex min-h-[38px] shrink-0 items-center border border-brand-line bg-brand-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white">
                 Contact
             </a>
         </div>
@@ -1145,33 +1157,31 @@ function renderResumePage() {
     </div>
 
     <!-- Operational Highlights / Metrics Strip -->
-    <div class="grid grid-cols-2 border border-brand-line bg-brand-card/40 sm:grid-cols-4 print:grid-cols-4">
+    <div class="grid grid-cols-2 border border-brand-line bg-brand-card/50 sm:grid-cols-4 print:grid-cols-4">
         ${data.metrics.map((m, i) => `
-            <div class="flex flex-col justify-between p-4 ${metricBorders[i] || ''}">
-                <div>
-                    <span class="font-mono text-xl font-bold tracking-tight text-white sm:text-2xl">${escapeHtml(m.value)}</span>
-                    <span class="mt-0.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-accent">${escapeHtml(m.label)}</span>
-                </div>
+            <div class="p-4 sm:p-5 ${metricBorders[i] || ''}">
+                <span class="block font-mono text-xl font-bold tracking-tight text-white tabular-nums sm:text-2xl">${escapeHtml(m.value)}</span>
+                <span class="mt-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-accent">${escapeHtml(m.label)}</span>
                 <p class="mt-2 text-xs leading-relaxed text-slate-400">${escapeHtml(m.sub)}</p>
             </div>`).join('')}
     </div>
 
     <!-- Experience timeline -->
-    <div class="mt-8">
+    <div class="mt-10">
         <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Experience</h2>
         <div class="mt-4 divide-y divide-brand-line border-y border-brand-line">
             ${data.experience.map(job => `
-                <article class="grid gap-2 py-5 md:grid-cols-[190px_1fr] md:gap-6">
-                    <div class="font-mono text-xs text-slate-400">
-                        <div class="font-semibold text-slate-300">${escapeHtml(job.period)}</div>
+                <article class="grid gap-2 py-6 md:grid-cols-[200px_1fr] md:gap-8">
+                    <div class="font-mono text-xs text-slate-400 tabular-nums">
+                        <div class="font-semibold text-slate-200">${escapeHtml(job.period)}</div>
                         ${job.location ? `<div class="mt-0.5 text-slate-400">${escapeHtml(job.location)}</div>` : ''}
                     </div>
-                    <div>
+                    <div class="max-w-3xl">
                         <h3 class="font-heading text-lg font-semibold text-white">${escapeHtml(job.title)}</h3>
                         <p class="text-sm font-medium text-brand-accent">${escapeHtml(job.company)}</p>
-                        ${job.summary ? `<p class="mt-2 text-sm text-slate-300">${escapeHtml(job.summary)}</p>` : ''}
+                        ${job.summary ? `<p class="mt-2 text-sm leading-relaxed text-slate-300">${escapeHtml(job.summary)}</p>` : ''}
                         ${job.highlights && job.highlights.length > 0 ? `
-                            <ul class="mt-2.5 list-disc space-y-1 pl-4 text-sm text-slate-400">
+                            <ul class="mt-2.5 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-slate-400">
                                 ${job.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
                             </ul>` : ''}
                     </div>
@@ -1180,24 +1190,26 @@ function renderResumePage() {
     </div>
 
     <!-- Education / development -->
-    <div class="mt-8">
+    <div class="mt-10">
         <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Education &amp; Development</h2>
         <div class="mt-4 grid gap-4 md:grid-cols-3">
             ${data.education.map(ed => `
-                <div class="border border-brand-line bg-brand-card/40 p-4">
-                    <span class="font-mono text-xs text-brand-accent">${escapeHtml(ed.period)}</span>
-                    <h3 class="mt-1.5 font-heading text-base font-semibold text-white">${escapeHtml(ed.title)}</h3>
-                    ${ed.summary ? `<p class="mt-1.5 text-sm text-slate-400">${escapeHtml(ed.summary)}</p>` : ''}
+                <div class="border border-brand-line bg-brand-card/50 p-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="font-heading text-base font-semibold text-white">${escapeHtml(ed.title)}</h3>
+                        <span class="font-mono text-xs text-brand-accent tabular-nums">${escapeHtml(ed.period)}</span>
+                    </div>
+                    ${ed.summary ? `<p class="mt-2 text-sm leading-relaxed text-slate-400">${escapeHtml(ed.summary)}</p>` : ''}
                 </div>`).join('')}
         </div>
     </div>
 
     <!-- Skills grid -->
-    <div class="mt-8">
+    <div class="mt-10">
         <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Skills &amp; Technologies</h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             ${data.skills.map(group => `
-                <div class="border border-brand-line bg-brand-card/40 p-4">
+                <div class="border border-brand-line bg-brand-card/50 p-5">
                     <h3 class="font-heading text-sm font-semibold text-white">${escapeHtml(group.category)}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-300">${escapeHtml(group.skills.join(' · '))}</p>
                 </div>`).join('')}
@@ -1205,30 +1217,30 @@ function renderResumePage() {
     </div>
 
     <!-- Closing Row: Credentials & Portfolio -->
-    <div class="mt-8 grid gap-4 border-t border-brand-line pt-6 md:grid-cols-2">
-        <div class="flex flex-col justify-between gap-4 border border-brand-line bg-brand-card/40 p-5">
+    <div class="mt-10 grid gap-4 border-t border-brand-line pt-8 md:grid-cols-2">
+        <div class="flex flex-col justify-between gap-4 border border-brand-line bg-brand-card/50 p-5 sm:p-6">
             <div>
                 <h2 class="font-heading text-lg font-semibold text-white">Certifications &amp; Badges</h2>
-                <p class="mt-1.5 text-sm text-slate-400">
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-400">
                     Active industry certifications published and verifiable on Credly for Microsoft, CompTIA, and vendor credentials.
                 </p>
             </div>
             <a href="https://www.credly.com/users/wyattjohnsontech" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-2 self-start border border-brand-line bg-brand-darker px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/60 hover:text-white">
+               class="inline-flex min-h-[40px] items-center gap-2 self-start border border-brand-line bg-brand-darker px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/60 hover:text-white">
                 <span>View Verified Badges on Credly</span>
                 <svg class="h-4 w-4 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
             </a>
         </div>
 
-        <div class="flex flex-col justify-between gap-4 border border-brand-line bg-brand-card/40 p-5">
+        <div class="flex flex-col justify-between gap-4 border border-brand-line bg-brand-card/50 p-5 sm:p-6">
             <div>
                 <h2 class="font-heading text-lg font-semibold text-white">See the Infrastructure in Action</h2>
-                <p class="mt-1.5 text-sm text-slate-300">
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
                     ${escapeHtml(data.resumePortfolioCtaBody)}
                 </p>
             </div>
             <a href="/portfolio/"
-               class="inline-flex items-center gap-2 self-start bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
+               class="inline-flex min-h-[40px] items-center gap-2 self-start bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
                 <span>Explore Live Infrastructure &amp; Projects →</span>
             </a>
         </div>
@@ -1391,15 +1403,15 @@ function renderPortfolioPage() {
                 : 'border-brand-line bg-brand-card text-slate-300';
             return `
             <button type="button" data-cat="${escapeHtml(cat)}" aria-pressed="${isAll ? 'true' : 'false'}"
-                    class="portfolio-filter-btn inline-flex items-center gap-1.5 border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-brand-accent/50 hover:text-white ${btnState}">
+                    class="portfolio-filter-btn inline-flex min-h-[38px] items-center gap-1.5 border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-brand-accent/50 hover:text-white ${btnState}">
                 <span>${escapeHtml(cat)}</span>
-                <span class="font-mono text-[11px] opacity-75">(${count})</span>
+                <span class="font-mono text-[11px] tabular-nums opacity-75">(${count})</span>
             </button>`;
         }).join('')}
     </div>
 
     <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3" id="portfolio-grid">
-        ${data.projects.map(p => renderProjectCard(p)).join('')}
+        ${data.projects.map(p => renderProjectCard(p, { headingTag: 'h2' })).join('')}
     </div>
 
     <!-- Closing CTA -->
@@ -1410,14 +1422,14 @@ function renderPortfolioPage() {
                 <p class="mt-2 text-sm leading-relaxed text-slate-400 sm:text-base">${escapeHtml(data.portfolioCtaBody)}</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-                <a href="https://www.linkedin.com/in/wyatt-johnson-479342347/" target="_blank" rel="noopener" class="bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
+            <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 shrink-0">
+                <a href="https://www.linkedin.com/in/wyatt-johnson-479342347/" target="_blank" rel="noopener" class="col-span-2 inline-flex min-h-[42px] items-center justify-center bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
                     Connect on LinkedIn →
                 </a>
-                <a href="/contact/" class="border border-brand-line bg-brand-card px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
+                <a href="/contact/" class="inline-flex min-h-[42px] items-center justify-center border border-brand-line bg-brand-card px-4 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
                     All Contact Options
                 </a>
-                <a href="https://github.com/WyattJohnsonTech" target="_blank" rel="noopener" class="border border-brand-line px-5 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white">
+                <a href="https://github.com/WyattJohnsonTech" target="_blank" rel="noopener" class="inline-flex min-h-[42px] items-center justify-center border border-brand-line px-4 py-2.5 text-center text-sm font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white">
                     GitHub Profile
                 </a>
             </div>
@@ -1437,44 +1449,134 @@ function renderPortfolioPage() {
 }
 
 function renderContactPage() {
+    const linkedin = data.socials.find(s => s.icon === 'linkedin');
+    const discord = data.socials.find(s => s.icon === 'discord');
+    const verificationProfiles = data.socials.filter(s => s.icon !== 'linkedin' && s.icon !== 'discord');
+
     const content = `
-<section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <div class="grid items-start gap-8 lg:grid-cols-[1fr_1.15fr]">
-        <!-- Left Column: Direct channels and notes -->
-        <div class="min-w-0">
-            <h1 class="font-heading text-2xl font-bold text-white sm:text-4xl">${escapeHtml(data.contactTitle)}</h1>
+<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Top Header & Operational Availability -->
+    <div class="flex flex-col gap-5 border-b border-brand-line pb-7 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+            <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.contactTitle)}</h1>
             <p class="mt-3 text-base leading-relaxed text-slate-300">${escapeHtml(data.contactIntro)}</p>
+        </div>
 
-            <div class="mt-5 flex flex-wrap items-center gap-3">
-                <a href="https://www.linkedin.com/in/wyatt-johnson-479342347/" target="_blank" rel="noopener"
-                   class="inline-flex items-center justify-center gap-2 bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
-                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-                    Connect on LinkedIn
-                </a>
-                <a href="https://discord.dustbowl.games" target="_blank" rel="noopener"
-                   class="inline-flex items-center justify-center gap-2 border border-brand-line bg-brand-card px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
-                    Join the Discord
-                </a>
+        <div class="shrink-0 border border-brand-line bg-brand-darker/80 px-4 py-3 font-mono text-xs lg:text-right">
+            <div class="text-slate-200">${escapeHtml(data.contactAvailability)}</div>
+            <div class="mt-1 inline-flex items-center gap-1.5 text-emerald-400">
+                <span class="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                <span>${escapeHtml(data.contactResponse)}</span>
             </div>
+        </div>
+    </div>
 
-            <p class="mt-4 font-mono text-xs text-slate-400">
-                ${escapeHtml(data.location)} · <span class="text-emerald-400">Response: ~1 business day</span>
-            </p>
+    <!-- Primary Direct Outreach Channels -->
+    <div class="mt-7 grid gap-4 md:grid-cols-2">
+        <a href="${escapeHtml(linkedin.url)}" target="_blank" rel="noopener"
+           class="group flex flex-col justify-between border border-brand-accent/40 bg-brand-card/90 p-6 transition-colors hover:border-brand-accent hover:bg-brand-card">
+            <div>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-accent/30 bg-brand-darker text-brand-accent" aria-hidden="true">
+                            ${socialIcon('linkedin')}
+                        </span>
+                        <div>
+                            <h2 class="font-heading text-lg font-semibold text-white transition-colors group-hover:text-brand-accent">LinkedIn</h2>
+                            <span class="block font-mono text-xs text-slate-400">in/wyatt-johnson-479342347</span>
+                        </div>
+                    </div>
+                    <span class="shrink-0 border border-brand-accent/35 bg-brand-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-accent">Primary</span>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                    Best channel for hiring managers, engineering leads, and infrastructure consulting inquiries. Direct messages are screened daily without automated form spam.
+                </p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-brand-line pt-4">
+                <span class="font-mono text-xs text-slate-400">Direct message · Screened daily</span>
+                <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap bg-brand-accent px-4 py-2 text-xs font-semibold text-brand-darker transition-colors group-hover:bg-brand-accent-hover">
+                    Connect on LinkedIn ↗
+                </span>
+            </div>
+        </a>
 
-            <div class="mt-6 border-t border-brand-line pt-5">
-                <h2 class="font-heading text-sm font-semibold text-white">Notes on reaching out</h2>
-                <ul class="mt-2.5 list-disc space-y-1.5 pl-4 text-sm text-slate-400">
-                    <li>Direct messages are screened via LinkedIn to avoid automated spam.</li>
-                    <li>For consulting or contract work, include your current stack, pain points, and target timeline.</li>
-                    <li>No email address is published on this site to prevent scraping.</li>
-                </ul>
+        <a href="${escapeHtml(discord.url)}" target="_blank" rel="noopener"
+           class="group flex flex-col justify-between border border-brand-line bg-brand-card/75 p-6 transition-colors hover:border-brand-accent/50 hover:bg-brand-card">
+            <div>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-line bg-brand-darker text-brand-accent" aria-hidden="true">
+                            ${socialIcon('discord')}
+                        </span>
+                        <div>
+                            <h2 class="font-heading text-lg font-semibold text-white transition-colors group-hover:text-brand-accent">DustBowl Discord</h2>
+                            <span class="block font-mono text-xs text-slate-400">discord.dustbowl.games</span>
+                        </div>
+                    </div>
+                    <span class="shrink-0 border border-brand-line bg-brand-darker px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-300">Real-Time</span>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                    Fastest path for real-time technical conversation, bare-metal Kubernetes and self-hosting discussions, DustBowl.Games infrastructure questions, or informal pings.
+                </p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-brand-line pt-4">
+                <span class="font-mono text-xs text-slate-400">Public community server</span>
+                <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-brand-line bg-brand-darker px-4 py-2 text-xs font-semibold text-slate-200 transition-colors group-hover:border-brand-accent/50 group-hover:text-white">
+                    Join the Discord ↗
+                </span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Engagement Scope & Outreach Context Ledger -->
+    <div class="mt-10 grid gap-8 border-t border-brand-line pt-8 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+            <h2 class="font-heading text-xl font-semibold text-white">Where I can help</h2>
+            <div class="mt-4 divide-y divide-brand-line border-y border-brand-line">
+                ${(data.contactScope || []).map(item => `
+                    <div class="py-4">
+                        <h3 class="font-heading text-sm font-semibold text-white sm:text-base">${escapeHtml(item.title)}</h3>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-400">${escapeHtml(item.detail)}</p>
+                    </div>`).join('')}
             </div>
         </div>
 
-        <!-- Right Column: Social & Platform Channels -->
-        <div class="min-w-0">
-            <h2 class="mb-3 font-heading text-base font-semibold text-white">Verified Profiles &amp; Communities</h2>
-            ${renderSocialLinks({ variant: 'cards' })}
+        <div class="flex flex-col justify-between">
+            <div>
+                <h2 class="font-heading text-xl font-semibold text-white">Helpful context to include</h2>
+                <div class="mt-4 divide-y divide-brand-line border-y border-brand-line">
+                    ${(data.contactPrep || []).map(item => `
+                        <div class="py-4">
+                            <h3 class="font-heading text-sm font-semibold text-slate-200 sm:text-base">${escapeHtml(item.label)}</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-400">${escapeHtml(item.detail)}</p>
+                        </div>`).join('')}
+                </div>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-3 border border-brand-line bg-brand-darker/80 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="text-xs leading-relaxed text-slate-300">Need a forwardable summary for a hiring lead or team?</span>
+                <div class="flex shrink-0 flex-wrap items-center gap-3">
+                    <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Systems_Infrastructure_Engineer_Resume.pdf"
+                       class="font-mono text-xs font-semibold text-brand-accent transition-colors hover:text-brand-accent-hover">
+                        Executive PDF ↓
+                    </a>
+                    <span class="text-slate-600" aria-hidden="true">·</span>
+                    <a href="/resume/" class="font-mono text-xs font-medium text-slate-300 transition-colors hover:text-white">
+                        Full Resume →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verified Profiles & Live Platforms -->
+    <div class="mt-10 border-t border-brand-line pt-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="font-heading text-xl font-semibold text-white">Verified profiles &amp; platforms</h2>
+            <span class="font-mono text-xs text-slate-400">Code repositories, vendor credentials, and live infrastructure</span>
+        </div>
+        <div class="mt-4">
+            ${renderSocialLinks({ variant: 'strip', items: verificationProfiles })}
         </div>
     </div>
 </section>`;
@@ -1493,13 +1595,13 @@ function renderContactPage() {
 function renderNotFoundPage() {
     const content = `
 <section class="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center">
-    <p class="font-heading text-7xl font-bold text-brand-accent">404</p>
+    <p class="font-heading text-7xl font-bold text-brand-accent tabular-nums">404</p>
     <h1 class="mt-4 font-heading text-2xl font-semibold text-white">Page not found</h1>
     <p class="mt-3 text-slate-400">The page you're looking for doesn't exist or has moved.</p>
 
     <div class="mt-8 flex gap-3">
-        <a href="/" class="bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">Back Home</a>
-        <a href="/contact/" class="border border-brand-line bg-brand-card px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">Contact</a>
+        <a href="/" class="inline-flex min-h-[42px] items-center justify-center bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">Back Home</a>
+        <a href="/contact/" class="inline-flex min-h-[42px] items-center justify-center border border-brand-line bg-brand-card px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">Contact</a>
     </div>
 </section>`;
 
