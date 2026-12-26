@@ -1,0 +1,507 @@
+{
+  "baseUrl": "https://wyattjohnsontech.github.io",
+  "site": "wyattjohnsontech.github.io",
+  "siteName": "Wyatt Johnson",
+  "name": "Wyatt Johnson",
+  "role": "Infrastructure & Automation Engineer",
+  "location": "Hickory, NC",
+  "version": "20261226.1",
+  "photo": "/images/wyatt.jpg",
+  "photoAlt": "Wyatt Johnson",
+  "tagline": "I run and automate the systems behind small businesses and DustBowl.Games, from Microsoft 365 and client networks to Kubernetes.",
+  "shortBio": "I'm an infrastructure engineer in Hickory, NC. I came up through MSP support, systems administration, and client infrastructure work. In 2024, I started DustBowl.Games to build and operate my own cloud, DevOps, and Kubernetes stack.",
+  "executiveSummary": "Infrastructure and automation engineer with 7+ years of experience across enterprise MSP operations, systems administration, hybrid cloud architectures, and bare-metal Kubernetes. Proven background designing and maintaining high-availability compute, storage, Active Directory, Microsoft 365, and network security across business-critical client fleets. Founder of DustBowl.Games, architecting and operating production workloads on an automated multi-node RKE2 and Harvester HCI bare-metal platform.",
+  "localWork": "I work across infrastructure, automation, networking, and self-hosting for teams in Hickory and the Catawba County area.",
+  "homeCtaTitle": "Bring me the system that needs less babysitting.",
+  "homeCtaBody": "I help organizations untangle complex infrastructure, automate repeat workflows, harden Kubernetes, and deploy reliable self-hosted platforms with automated recovery.",
+  "portfolioIntro": "This is the production infrastructure I operate: DustBowl.Games and the bare-metal Kubernetes platform underneath it. Open a project for architecture diagrams, tooling, and operational metrics.",
+  "portfolioCtaTitle": "Have an infrastructure or automation challenge?",
+  "portfolioCtaBody": "Whether you need to stabilize Kubernetes, automate Windows/M365 fleets with PowerShell, or architect private cloud workloads, let's talk.",
+  "contactTitle": "Let's discuss your infrastructure.",
+  "contactIntro": "For infrastructure, automation, Kubernetes, or self-hosting work, LinkedIn is the fastest way to reach me. You can also connect directly via the DustBowl Discord.",
+  "resumePortfolioCtaTitle": "See the live systems behind the résumé.",
+  "resumePortfolioCtaBody": "The portfolio documents the infrastructure I operate — including cluster architecture, automation tooling, and operational scale.",
+  "roles": [
+    "Systems Administration",
+    "Network Engineering",
+    "Kubernetes Operations",
+    "PowerShell Automation",
+    "Cloud Infrastructure",
+    "Bare-Metal Virtualization",
+    "Microsoft 365 Security",
+    "High-Availability Clustering",
+    "Disaster Recovery Planning",
+    "Self-Hosted Platforms"
+  ],
+  "nav": [
+    { "label": "Home", "href": "/", "external": false },
+    { "label": "Resume", "href": "/resume/", "external": false },
+    { "label": "Portfolio", "href": "/portfolio/", "external": false },
+    { "label": "DustBowl.Games", "href": "https://dustbowl.games", "external": true }
+  ],
+  "socials": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/WyattJohnsonTech",
+      "handle": "WyattJohnsonTech",
+      "blurb": "Code, homelab configs, and project source."
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/wyatt-johnson-479342347/",
+      "handle": "Wyatt Johnson",
+      "blurb": "Professional background and work history."
+    },
+    {
+      "name": "Credly",
+      "icon": "credly",
+      "url": "https://www.credly.com/users/wyattjohnsontech",
+      "handle": "Verified badges",
+      "blurb": "Certifications and credentials."
+    },
+    {
+      "name": "X",
+      "icon": "x",
+      "url": "https://x.com/DeckedDust",
+      "handle": "@DeckedDust",
+      "blurb": "Posts on tech, homelab, and gaming."
+    },
+    {
+      "name": "DustBowl Community",
+      "icon": "discord",
+      "url": "https://discord.dustbowl.games",
+      "handle": "Discord",
+      "blurb": "The public Discord for DustBowl.Games."
+    },
+    {
+      "name": "DustBowl.Games",
+      "icon": "dustbowl",
+      "url": "https://dustbowl.games",
+      "handle": "dustbowl.games",
+      "blurb": "My game server hosting company."
+    }
+  ],
+  "experience": [
+    {
+      "title": "Systems Engineer",
+      "company": "BrightFlow Technologies",
+      "location": "Hickory, NC",
+      "period": "2026 – Present",
+      "summary": "Design and maintain infrastructure, security, networking, and VoIP for small-business clients across the Carolinas.",
+      "highlights": [
+        "Design and maintain client infrastructure across a managed services portfolio",
+        "Deliver cybersecurity, networking, and VoIP work",
+        "Automate recurring operations for small-business clients"
+      ]
+    },
+    {
+      "title": "Systems Engineer",
+      "company": "Columbia Basin IT",
+      "location": "Kennewick, WA",
+      "period": "2025",
+      "summary": "Handled Windows servers, networking, virtualization, cloud, and VoIP for an MSP, including L1-L3 support and an on-call rotation.",
+      "highlights": [
+        "Administered Windows Server (2012–2022), Active Directory, and Group Policy across client environments",
+        "Managed firewalls, routing and switching, VLANs, DNS/DHCP, and site-to-site and multisite VPNs",
+        "Ran Microsoft 365 and Azure, Hyper-V virtualization, and RAID server hardware with local + cloud backup/DR",
+        "Maintained VoIP infrastructure (customer and provider side) and ISP networks with BGP and IP routing"
+      ]
+    },
+    {
+      "title": "Toolset Administrator",
+      "company": "Kalleo Technologies",
+      "location": "Paducah, KY",
+      "period": "2023 – 2025",
+      "summary": "Administered RMM, patching, and application delivery across a large managed endpoint fleet. I also ran tool migrations and change control under ITIL. \"Your ask is my command-let!\"",
+      "highlights": [
+        "Managed RMM monitoring, patching, and application updates across a large endpoint fleet",
+        "Designed and maintained patch compliance with consistent after-hours maintenance windows",
+        "Administered and migrated multiple large toolsets under active change management",
+        "Applied ITIL practices across the toolset stack and Microsoft 365 / Azure administration"
+      ]
+    },
+    {
+      "title": "Senior Systems Engineer III",
+      "company": "Inline Computer & Communication",
+      "location": "Richland, WA",
+      "period": "2023",
+      "summary": "Handled network, remote access, disaster recovery, and client project scoping.",
+      "highlights": [
+        "Supported WAN/LAN connectivity, routers, firewalls, and network security",
+        "Implemented and supported VPN, Terminal Services, and Citrix remote access",
+        "Supported disaster-recovery solutions and drove RMM alert response through service tickets",
+        "Scoped and quoted client projects end to end"
+      ]
+    },
+    {
+      "title": "IT Manager",
+      "company": "Advantage IT Services",
+      "location": "Richland, WA",
+      "period": "2021 – 2023",
+      "summary": "Led service delivery and engineering at an MSP, covering BCDR, virtualization, L3 networking, sales scoping, ITIL practices, and team training. Promoted from Systems Administrator.",
+      "highlights": [
+        "Engineered BCDR, on-prem Exchange, L3 networking (DNS failover, load balancing, WAN failover), and the UniFi stack",
+        "Ran virtualization and containerization (Docker + K3s) and Linux-to-cloud migrations",
+        "Led about 25 host upgrades a year, 2008 R2 and SBS migrations with domain decommissioning, and full UniFi deployments",
+        "Drove sales scoping, pricing, and onboarding plus client cybersecurity awareness",
+        "Applied ITIL and CIS controls; led the ConnectWise Manage migration and weekly team training"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Cloud Engineering",
+      "period": "2024 – Present",
+      "summary": "Self-directed infrastructure design, DevOps, and Kubernetes work through DustBowl.Games."
+    },
+    {
+      "title": "Systems Administration",
+      "period": "2019 – Present",
+      "summary": "Hands-on management of small-business IT operations while expanding into infrastructure architecture."
+    },
+    {
+      "title": "Technician I / II",
+      "period": "2018 – 2020",
+      "summary": "Advanced through multiple technician positions at MSPs via self-directed technical skill development."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Infrastructure",
+      "skills": [
+        "Windows Server (2012–2022)",
+        "Active Directory & Group Policy",
+        "Hyper-V",
+        "VMware",
+        "RAID & Server Hardware",
+        "High-Availability Architecture"
+      ]
+    },
+    {
+      "category": "Cloud & DevOps",
+      "skills": [
+        "Microsoft 365",
+        "Azure",
+        "Kubernetes",
+        "Docker & K3s",
+        "Helm",
+        "Linux",
+        "CI/CD"
+      ]
+    },
+    {
+      "category": "Networking",
+      "skills": [
+        "Firewalls (SonicWall)",
+        "UniFi",
+        "Routing & Switching",
+        "VLANs",
+        "DNS / DHCP",
+        "VPN",
+        "BGP",
+        "VoIP"
+      ]
+    },
+    {
+      "category": "Security & Compliance",
+      "skills": [
+        "Endpoint / EDR",
+        "MFA & Conditional Access",
+        "BCDR (Datto)",
+        "CIS Controls",
+        "ITIL"
+      ]
+    },
+    {
+      "category": "Automation & Tooling",
+      "skills": [
+        "PowerShell",
+        "Patch Compliance",
+        "RMM",
+        "Intune",
+        "App Packaging",
+        "ConnectWise"
+      ]
+    },
+    {
+      "category": "Data & Web",
+      "skills": [
+        "Microsoft SQL Server",
+        "MariaDB",
+        "SharePoint",
+        "IIS"
+      ]
+    }
+  ],
+  "metrics": [
+    { "value": "7+", "label": "Years Experience", "sub": "Systems engineering & infrastructure" },
+    { "value": "1,000+", "label": "Fleet Endpoints", "sub": "RMM monitoring, patching & compliance" },
+    { "value": "60+", "label": "Containers Running", "sub": "Bare-metal RKE2 homelab cluster" },
+    { "value": "99.9%+", "label": "Service Uptime", "sub": "Production & self-hosted platforms" }
+  ],
+  "projectCategories": [
+    "All",
+    "Kubernetes & Infra",
+    "Cloud & Automation",
+    "Hosted Platforms"
+  ],
+  "projects": [
+    {
+      "name": "DustBowl.Games",
+      "category": "Hosted Platforms",
+      "slug": "dustbowl-games",
+      "tagline": "Community game server hosting",
+      "description": "I started and operate this game server hosting platform on my own Kubernetes cluster. The site runs on Blazor Server with CloudNativePG, Helm, and Gitea CI/CD.",
+      "tech": ["Kubernetes", "Blazor", "PostgreSQL", "Helm", "Traefik"],
+      "url": "https://dustbowl.games",
+      "badgeText": "Owner",
+      "icon": "server",
+      "detail": {
+        "subtitle": "Game infrastructure on Kubernetes",
+        "overview": "DustBowl.Games is a live multiplayer and game server hosting community operated on top of bare-metal Kubernetes. The platform automates fleet provisioning, DDoS mitigation, and database backups.",
+        "stats": [
+          { "value": "99.9%", "label": "Fleet Uptime" },
+          { "value": "15+", "label": "Active Game Nodes" },
+          { "value": "HA", "label": "PostgreSQL DB" }
+        ],
+        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│      Cloudflare Edge Proxy / WireGuard UDP Filter       │\n└────────────────────────────┬────────────────────────────┘\n                             │\n┌────────────────────────────▼────────────────────────────┐\n│   Traefik Sticky Ingress (Sticky SignalR + TCP/UDP)     │\n└───────────────┬─────────────────────────┬───────────────┘\n                │                         │\n  ┌─────────────▼─────────────┐     ┌─────▼─────────────────────┐\n  │  Blazor Server Frontend   │     │  Game Server Deployments  │\n  │  (Static SSR + SignalR)   │     │  (Pterodactyl Wings Nodes)│\n  └─────────────┬─────────────┘     └─────┬─────────────────────┘\n                │                         │\n┌───────────────▼─────────────────────────▼───────────────┐\n│ CloudNativePG High-Availability PostgreSQL Cluster      │\n│ Longhorn Persistent Volumes + Automated S3 Snapshots    │\n└─────────────────────────────────────────────────────────┘",
+        "sections": [
+          {
+            "heading": "Architecture highlights",
+            "items": [
+              "Blazor Server frontend with sticky-cookie Traefik ingress for stateful game dashboards",
+              "CloudNativePG PostgreSQL high-availability database cluster with automated failover",
+              "Low-latency UDP game traffic routed via dedicated WireGuard proxies with custom DDoS filtering"
+            ]
+          }
+        ],
+        "links": [
+          { "label": "Live platform", "url": "https://dustbowl.games", "icon": "globe" },
+          { "label": "Community Discord", "url": "https://discord.dustbowl.games", "icon": "discord" }
+        ]
+      }
+    },
+    {
+      "name": "Homelab & Cluster",
+      "category": "Kubernetes & Infra",
+      "slug": "homelab",
+      "tagline": "The infrastructure behind it all",
+      "description": "Harvester HCI supports a 6-node RKE2 cluster that hosts 60+ services, distributed storage, HA databases, GitOps, and monitoring.",
+      "tech": ["Harvester HCI", "RKE2", "Longhorn", "CloudNativePG", "ArgoCD", "Gitea CI"],
+      "icon": "cube",
+      "detail": {
+        "subtitle": "Kubernetes on bare metal",
+        "overview": "This is the platform behind DustBowl.Games and my self-hosted infrastructure. Harvester HCI runs beneath a 6-node RKE2 cluster with 60+ services, distributed storage, HA databases with off-site backups, GitOps, admission control, and monitoring.",
+        "stats": [
+          { "value": "4", "label": "Bare-metal nodes" },
+          { "value": "60+", "label": "Self-hosted services" },
+          { "value": "176", "label": "CPU cores (HCI)" },
+          { "value": "448 GiB", "label": "RAM (HCI)" },
+          { "value": "18", "label": "Postgres clusters" },
+          { "value": "98%", "label": "Uptime SLA" }
+        ],
+        "architectureTopology": "┌─────────────────────────────────────────────────────────────────┐\n│                    Cloudflare Edge / Tunnel                     │\n└───────────────────────────────┬─────────────────────────────────┘\n                                │ (Zero Inbound Open Ports)\n┌───────────────────────────────▼─────────────────────────────────┐\n│              MetalLB L2 VIP  (kube-vip HA Control)              │\n├───────────────────────────────┬─────────────────────────────────┤\n│    Traefik Ingress Router     │   Cert-Manager TLS (Let's Enc)  │\n└───────────────┬───────────────┴─────────────────┬───────────────┘\n                │                                 │\n  ┌─────────────▼─────────────┐     ┌─────────────▼─────────────┐\n  │   RKE2 Guest Cluster      │     │    CloudNativePG (HA)     │\n  │   3 Control + 3 Worker    │     │    18 Postgres Clusters   │\n  │   60+ App Pods (Harvester)│     │    Nightly Wasabi S3 Sync │\n  └─────────────┬─────────────┘     └─────────────┬─────────────┘\n                │                                 │\n┌───────────────▼─────────────────────────────────▼───────────────┐\n│  Longhorn Distributed Block Storage (NVMe/SATA Tiered Volumes)  │\n├─────────────────────────────────────────────────────────────────┤\n│  Harvester HCI Bare-Metal Nodes (Dell R740xd + 3x Beelink EQi12)│\n└─────────────────────────────────────────────────────────────────┘",
+        "sections": [
+          {
+            "heading": "Hardware",
+            "items": [
+              "3× Beelink EQi12 mini PCs: 16 cores / 64 GiB each",
+              "Dell PowerEdge R740xd: 80 cores / 256 GiB, iDRAC-managed",
+              "Harvester HCI v1.7.1 hyperconverging compute + storage",
+              "Custom 3D-printed rack mounts; ~120 W idle draw"
+            ]
+          },
+          {
+            "heading": "Platform & orchestration",
+            "items": [
+              "Guest RKE2 Kubernetes: 3 control-plane + 3 worker nodes",
+              "kube-vip HA API server with MetalLB L2 load balancing",
+              "Traefik ingress + cert-manager (Let's Encrypt & internal CA)",
+              "Managed through Rancher"
+            ]
+          },
+          {
+            "heading": "GitOps & CI/CD",
+            "items": [
+              "Self-hosted Gitea with native Actions runners",
+              "Pipeline: build, Semgrep + Trivy scan, then push to the internal registry",
+              "ArgoCD for GitOps continuous deployment",
+              "Helm + Kustomize for application delivery"
+            ]
+          },
+          {
+            "heading": "Storage & data",
+            "items": [
+              "Longhorn distributed block storage",
+              "18 PostgreSQL clusters via the CloudNativePG operator",
+              "Nightly off-site backups to Wasabi S3 (90-day retention)"
+            ]
+          },
+          {
+            "heading": "Networking & access",
+            "items": [
+              "VLAN-segmented network with dual Pi-hole DNS (HA, DNS-over-HTTPS)",
+              "Cloudflare Tunnel for public HTTP/S with zero inbound ports",
+              "External WireGuard proxy with game-aware DDoS filtering for UDP (~10–15 ms)"
+            ]
+          },
+          {
+            "heading": "Observability & security",
+            "items": [
+              "Prometheus + Grafana, InfluxDB, and Beszel host monitoring",
+              "Public uptime monitoring via Uptime Kuma",
+              "Kubewarden admission policies + hourly CIS benchmark scans",
+              "Vaultwarden-managed secrets; MFA on every admin surface"
+            ]
+          },
+          {
+            "heading": "What it runs",
+            "body": "60+ containerized services spanning public, personal, and platform workloads:",
+            "items": [
+              "Public sites: dustbowl.games and related web services",
+              "AI and automation: Open WebUI (Ollama) and n8n workflows",
+              "Productivity: Outline wiki, Linkwarden, Vikunja, snippet manager",
+              "Media and home: Home Assistant, Paperless-ngx, family apps",
+              "Platform: Grafana, Rancher, ArgoCD, Gitea, Vaultwarden"
+            ]
+          }
+        ],
+        "links": [
+          { "label": "Live status", "url": "https://uptime.dustbowl.games", "icon": "status" },
+          { "label": "DustBowl.Games", "url": "https://dustbowl.games", "icon": "globe" }
+        ]
+      }
+    },
+    {
+      "name": "PowerShell RMM & Patch Engine",
+      "category": "Cloud & Automation",
+      "slug": "powershell-rmm",
+      "tagline": "Automated fleet maintenance & compliance",
+      "description": "Custom PowerShell automation modules and RMM workflows managing patch compliance, software delivery, and automated remediation across 1,000+ endpoints.",
+      "tech": ["PowerShell", "RMM", "Intune", "Win32 App Packaging", "ITIL"],
+      "badgeText": "Automation",
+      "icon": "wrench",
+      "detail": {
+        "subtitle": "Fleet-scale PowerShell & RMM automation",
+        "overview": "Engineered automated toolsets and remediation pipelines that maintain rigorous patch compliance, zero-touch third-party software updates, and self-healing endpoints across a 1,000+ machine fleet.",
+        "stats": [
+          { "value": "1,000+", "label": "Managed Endpoints" },
+          { "value": "98%+", "label": "Patch Compliance" },
+          { "value": "Zero-Touch", "label": "Deployment Model" }
+        ],
+        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│        RMM Central Management & Trigger Engine          │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Signed PS Script Modules)\n┌────────────────────────────▼────────────────────────────┐\n│         Target Fleet: Windows Workstations & Servers    │\n├─────────────────────────────────────────────────────────┤\n│  • Automated OS Patching & Kernel Reboot Scheduling     │\n│  • Dynamic Winget / Chocolatey App Packaging & Sync     │\n│  • Self-Healing Service Watchdogs & Event Log Auditing  │\n└────────────────────────────┬────────────────────────────┘\n                             │\n┌────────────────────────────▼────────────────────────────┐\n│      Telemetry, ITIL Change Audit & Compliance Reports  │\n└─────────────────────────────────────────────────────────┘",
+        "sections": [
+          {
+            "heading": "Core capabilities",
+            "items": [
+              "Modular PowerShell libraries for unattended maintenance windows and automated reboot suppression",
+              "Continuous EDR agent enforcement and vulnerability remediation scripts",
+              "Automated BitLocker key escrow and compliance auditing against CIS benchmark standards"
+            ]
+          }
+        ],
+        "links": [
+          { "label": "GitHub Profile", "url": "https://github.com/WyattJohnsonTech", "icon": "github" }
+        ]
+      }
+    },
+    {
+      "name": "Microsoft 365 & Zero-Trust Fleet",
+      "category": "Cloud & Automation",
+      "slug": "m365-zero-trust",
+      "tagline": "Cloud identity & conditional access",
+      "description": "Full-stack Microsoft 365, Entra ID, and Intune MDM implementations with strict Conditional Access, MFA, and automated onboarding.",
+      "tech": ["Microsoft 365", "Entra ID", "Intune", "Defender for Endpoint", "Exchange Online"],
+      "icon": "lock",
+      "detail": {
+        "subtitle": "Modern cloud identity & device management",
+        "overview": "Architected and delivered modern workplace configurations combining Microsoft Entra ID Conditional Access, Intune device configuration profiles, and Microsoft Defender for Endpoint.",
+        "stats": [
+          { "value": "100%", "label": "MFA Enforcement" },
+          { "value": "CIS L1/L2", "label": "Security Baseline" },
+          { "value": "MDM/MAM", "label": "Device Compliance" }
+        ],
+        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│        Microsoft Entra ID (Azure AD) Identity Core      │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Conditional Access Policies)\n┌────────────────────────────▼────────────────────────────┐\n│   MFA / FIDO2 Authentication + Compliant Device Check   │\n└────────────┬─────────────────────────────┬──────────────┘\n             │                             │\n ┌───────────▼─────────────┐   ┌───────────▼─────────────┐\n │  Intune Autopilot / MDM │   │ Defender for Endpoint   │\n │  Enforced Encryption    │   │ Real-Time Threat EDR    │\n └─────────────────────────┘   └─────────────────────────┘",
+        "sections": [
+          {
+            "heading": "Security Architecture",
+            "items": [
+              "Enforced phish-resistant MFA and risk-based sign-in Conditional Access policies",
+              "Automated Windows Autopilot device enrollment with BitLocker and Defender baselines",
+              "Exchange Online hardening with DKIM, DMARC, SPF, and Anti-Phishing protection"
+            ]
+          }
+        ],
+        "links": [
+          { "label": "Verify Credentials", "url": "https://www.credly.com/users/wyattjohnsontech", "icon": "globe" }
+        ]
+      }
+    },
+    {
+      "name": "Edge WireGuard Anti-DDoS Proxy",
+      "category": "Kubernetes & Infra",
+      "slug": "wireguard-proxy",
+      "tagline": "Low-latency game traffic shielding",
+      "description": "Dedicated high-bandwidth edge node running WireGuard encapsulation with eBPF/XDP packet filtering to shield downstream game server pods from volumetric UDP attacks.",
+      "tech": ["WireGuard", "Linux", "eBPF / XDP", "BGP", "Kubernetes"],
+      "icon": "beaker",
+      "detail": {
+        "subtitle": "High-performance edge proxy & DDoS mitigation",
+        "overview": "To provide resilient UDP routing for competitive multiplayer game servers hosted on Kubernetes, an edge proxy forwards filtered UDP packets over encrypted WireGuard tunnels directly into the cluster worker overlay.",
+        "stats": [
+          { "value": "10–15 ms", "label": "Added Latency" },
+          { "value": "10 Gbps", "label": "Edge Ingress" },
+          { "value": "100%", "label": "Encrypted Tunnel" }
+        ],
+        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│              Public Internet UDP Game Traffic           │\n└────────────────────────────┬────────────────────────────┘\n                             │\n┌────────────────────────────▼────────────────────────────┐\n│      Edge Shield Node: eBPF / XDP Rate-Limiting Filter  │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Point-to-Point WireGuard Tunnel)\n┌────────────────────────────▼────────────────────────────┐\n│      Bare-Metal Kubernetes Worker Node (RKE2)           │\n│      Pterodactyl Game Server Pods (Dedicated Ports)     │\n└─────────────────────────────────────────────────────────┘",
+        "sections": [
+          {
+            "heading": "Implementation Details",
+            "items": [
+              "Kernel-level packet inspection using XDP filter rules before userspace parsing",
+              "Zero-trust WireGuard peer network isolating edge nodes from internal LAN control plane",
+              "Automated health checking and failover between secondary edge shield providers"
+            ]
+          }
+        ],
+        "links": [
+          { "label": "DustBowl Platform", "url": "https://dustbowl.games", "icon": "globe" }
+        ]
+      }
+    },
+    {
+      "name": "Wyatt Johnson Portfolio",
+      "category": "Hosted Platforms",
+      "slug": "wyattjohnson-site",
+      "tagline": "Zero-overhead static portfolio on GitHub Pages",
+      "description": "This site: zero-dependency static HTML built from a single JSON source of truth with Tailwind CSS, print-ready Executive CV, and automated GitHub Actions deployment to GitHub Pages.",
+      "tech": ["HTML5", "Tailwind CSS", "Node.js", "GitHub Actions", "GitHub Pages"],
+      "icon": "cube",
+      "detail": {
+        "subtitle": "Static architecture on GitHub Pages",
+        "overview": "Wyatt Johnson's portfolio and Executive CV site runs on GitHub Pages with zero runtime servers, containers, or databases. A lightweight zero-dependency Node build compiles a single JSON data model into static HTML routes, sitemap metadata, and a print-ready 2-page PDF CV.",
+        "stats": [
+          { "value": "100%", "label": "Static HTML" },
+          { "value": "0", "label": "Server Overhead" },
+          { "value": "CI/CD", "label": "GitHub Actions" }
+        ],
+        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│        GitHub Git Push  →  GitHub Actions Workflow      │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Build: node scripts/build.mjs)\n┌────────────────────────────▼────────────────────────────┐\n│           GitHub Pages Global CDN (HTTPS / Edge)        │\n├─────────────────────────────────────────────────────────┤\n│  • Single JSON Source of Truth (src/data.json)          │\n│  • Static HTML + Tailwind CSS + Print Executive CV PDF  │\n│  • Custom 404.html, Sitemap XML & Zero Server Overhead  │\n└─────────────────────────────────────────────────────────┘",
+        "sections": [
+          {
+            "heading": "Key Highlights",
+            "items": [
+              "Zero-dependency static generation from src/data.json for instant first paint and SEO indexability",
+              "Automated GitHub Actions workflow building and deploying directly to GitHub Pages on every push",
+              "CSS-only detail modals, category filtering, keyboard accessibility, and a 2-page @media print Executive CV"
+            ]
+          }
+        ],
+        "links": [
+          { "label": "GitHub Source", "url": "https://github.com/WyattJohnsonTech/WyattJohnsonTech.github.io", "icon": "github" }
+        ]
+      }
+    }
+  ]
+}
