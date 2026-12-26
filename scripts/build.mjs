@@ -94,33 +94,35 @@ function projectLinkIcon(key) {
 }
 
 function renderProjectCard(project, { extraClass = '', headingTag = 'h3' } = {}) {
-    const cardClass = `group relative flex h-full min-w-0 flex-col border border-brand-line bg-brand-card/75 p-5 transition-colors duration-200 hover:border-brand-accent/50 hover:bg-brand-card ${extraClass}`.trim();
+    const cardClass = `group relative flex h-full min-w-0 flex-col border border-brand-line bg-brand-card/60 p-6 transition-colors duration-200 hover:border-brand-accent/45 hover:bg-brand-card ${extraClass}`.trim();
     const hasDetail = Boolean(project.detail);
     const modalId = `project-${slugOrDerived(project)}`;
 
     function renderInner(mode) {
+        const techList = project.tech || [];
+        const techItems = techList
+            .map((t, idx) => `<span class="whitespace-nowrap">${escapeHtml(t)}${idx < techList.length - 1 ? '<span class="ml-1.5 text-slate-600" aria-hidden="true">·</span>' : ''}</span>`)
+            .join('');
+
         return `
-        <div class="flex items-start justify-between gap-3">
-            <${headingTag} class="font-heading text-[17px] font-semibold leading-snug text-white transition-colors group-hover:text-brand-accent">${escapeHtml(project.name)}</${headingTag}>
-            ${project.badgeText
-                ? `<span class="mt-0.5 shrink-0 border border-brand-accent/35 bg-brand-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-accent">${escapeHtml(project.badgeText)}</span>`
-                : ''}
+        <div>
+            <${headingTag} class="font-heading text-lg font-semibold leading-snug text-white transition-colors group-hover:text-brand-accent">${escapeHtml(project.name)}</${headingTag}>
+            <p class="mt-1 text-sm font-medium text-slate-200">${escapeHtml(project.tagline)}</p>
         </div>
 
-        <p class="mt-1 text-sm font-medium text-slate-200">${escapeHtml(project.tagline)}</p>
-        <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">${escapeHtml(project.description)}</p>
+        <p class="mt-2.5 max-w-[58ch] flex-1 text-sm leading-relaxed text-slate-400">${escapeHtml(project.description)}</p>
 
-        ${project.tech && project.tech.length > 0 ? `
-        <div class="mt-4 flex flex-wrap gap-1.5">
-            ${project.tech.map(t => `<span class="border border-brand-line bg-brand-darker/80 px-2 py-0.5 font-mono text-[11px] text-slate-300 whitespace-nowrap">${escapeHtml(t)}</span>`).join('')}
+        ${techItems ? `
+        <div class="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-slate-300">
+            ${techItems}
         </div>` : ''}
 
-        <div class="mt-4 flex items-center justify-between gap-3 border-t border-brand-line pt-3">
-            <span class="font-mono text-[11px] text-slate-400">${escapeHtml(project.category)}</span>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-brand-line pt-3.5 text-xs">
+            <span class="text-slate-400">${escapeHtml(project.category)}</span>
             ${mode === 'detail'
-                ? `<span class="shrink-0 font-mono text-xs font-medium text-brand-accent transition-colors group-hover:text-brand-accent-hover">Architecture →</span>`
+                ? `<span class="shrink-0 font-medium text-brand-accent transition-colors group-hover:text-brand-accent-hover">View architecture →</span>`
                 : mode === 'link'
-                    ? `<span class="shrink-0 font-mono text-xs font-medium text-brand-accent transition-colors group-hover:text-brand-accent-hover">Open ↗</span>`
+                    ? `<span class="shrink-0 font-medium text-brand-accent transition-colors group-hover:text-brand-accent-hover">Open ↗</span>`
                     : ''}
         </div>`;
     }
@@ -143,12 +145,12 @@ function renderProjectCard(project, { extraClass = '', headingTag = 'h3' } = {})
         </div>
 
         <div class="max-h-[68vh] space-y-6 overflow-y-auto p-6">
-            ${d.overview ? `<p class="max-w-3xl text-sm leading-relaxed text-slate-300">${escapeHtml(d.overview)}</p>` : ''}
+            ${d.overview ? `<p class="max-w-[65ch] text-sm leading-relaxed text-slate-300">${escapeHtml(d.overview)}</p>` : ''}
 
             ${d.stats && d.stats.length > 0 ? `
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div class="grid grid-cols-2 gap-px border border-brand-line bg-brand-line sm:grid-cols-3">
                     ${d.stats.map(s => `
-                        <div class="border border-brand-line bg-brand-darker px-4 py-3 text-center">
+                        <div class="bg-brand-darker px-4 py-3.5">
                             <p class="font-heading text-xl font-bold text-white tabular-nums">${escapeHtml(s.value)}</p>
                             <p class="mt-0.5 text-xs text-slate-400">${escapeHtml(s.label)}</p>
                         </div>`).join('')}
@@ -169,13 +171,13 @@ function renderProjectCard(project, { extraClass = '', headingTag = 'h3' } = {})
                 </div>` : ''}
 
             ${(d.sections || []).map(sec => `
-                <div>
+                <div class="max-w-[65ch]">
                     <h4 class="font-heading text-sm font-semibold text-white">${escapeHtml(sec.heading)}</h4>
                     ${sec.body ? `<p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(sec.body)}</p>` : ''}
                     ${sec.items && sec.items.length > 0 ? `
                         <ul class="mt-2 space-y-1.5">
                             ${sec.items.map(it => `
-                                <li class="flex gap-2.5 text-sm text-slate-300">
+                                <li class="flex gap-2.5 text-sm leading-relaxed text-slate-300">
                                     <svg class="mt-1 h-3.5 w-3.5 shrink-0 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
                                     <span>${escapeHtml(it)}</span>
                                 </li>`).join('')}
@@ -864,15 +866,9 @@ ${jsonLd}
     <footer id="site-footer" class="border-t border-brand-line bg-brand-darker print:hidden">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6">
             <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-                <div class="flex flex-col items-center gap-1.5 text-xs text-slate-400 sm:flex-row sm:flex-wrap sm:gap-x-3 sm:gap-y-1">
-                    <span class="tabular-nums">© ${currentYear} ${escapeHtml(data.name)} · ${escapeHtml(data.location)}</span>
-                    <span class="hidden sm:inline text-slate-600" aria-hidden="true">·</span>
-                    <a href="https://uptime.dustbowl.games" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400 transition-colors hover:text-brand-accent">
-                        <span class="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                        <span>Infrastructure status ↗</span>
-                    </a>
-                </div>
+                <p class="text-xs text-slate-400 tabular-nums">
+                    © ${currentYear} ${escapeHtml(data.name)} · ${escapeHtml(data.location)}
+                </p>
                 ${renderSocialLinks({ className: 'text-slate-400' })}
             </div>
         </div>
@@ -887,17 +883,17 @@ ${jsonLd}
 function renderHomePage() {
     const content = `
 <!-- ─── Hero ─────────────────────────────────────────────────── -->
-<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
     <div class="grid items-center gap-8 lg:grid-cols-[1fr_288px] lg:gap-12">
         <div class="min-w-0">
             <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 ${escapeHtml(data.name)}
             </h1>
-            <p class="mt-2 font-heading text-lg font-medium text-brand-accent sm:text-xl">
+            <p class="mt-2.5 font-heading text-lg font-medium text-brand-accent sm:text-xl">
                 ${escapeHtml(data.role)} <span class="text-slate-500">·</span> <span class="text-base font-normal text-slate-400">${escapeHtml(data.location)}</span>
             </p>
 
-            <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
+            <p class="mt-4 max-w-[56ch] text-base leading-relaxed text-slate-300 sm:text-lg">
                 ${escapeHtml(data.tagline)}
             </p>
 
@@ -916,7 +912,7 @@ function renderHomePage() {
                 </a>
             </div>
 
-            <div class="mt-4">
+            <div class="mt-5">
                 ${renderSocialLinks()}
             </div>
         </div>
@@ -931,9 +927,9 @@ function renderHomePage() {
 
 <!-- ─── About & Key Facts ────────────────────────────────────── -->
 <section class="border-t border-brand-line bg-brand-darker/40">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div class="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-start">
-            <div class="max-w-2xl">
+            <div class="max-w-[60ch]">
                 <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">How I got here</h2>
                 <p class="mt-3 text-base leading-relaxed text-slate-300">${escapeHtml(data.shortBio)}</p>
                 <p class="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">${escapeHtml(data.localWork)}</p>
@@ -942,21 +938,21 @@ function renderHomePage() {
                 </a>
             </div>
 
-            <dl class="grid grid-cols-2 border border-brand-line bg-brand-card/50">
-                <div class="border-b border-r border-brand-line p-4 sm:p-5">
-                    <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Based in</dt>
+            <dl class="grid grid-cols-2 gap-px border border-brand-line bg-brand-line">
+                <div class="bg-brand-card/80 p-5">
+                    <dt class="text-xs font-medium text-slate-400">Based in</dt>
                     <dd class="mt-1 font-heading text-base font-semibold text-white sm:text-lg">${escapeHtml(data.location)}</dd>
                 </div>
-                <div class="border-b border-brand-line p-4 sm:p-5">
-                    <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Experience</dt>
+                <div class="bg-brand-card/80 p-5">
+                    <dt class="text-xs font-medium text-slate-400">Experience</dt>
                     <dd class="mt-1 font-heading text-base font-semibold text-white tabular-nums sm:text-lg">7+ years</dd>
                 </div>
-                <div class="border-r border-brand-line p-4 sm:p-5">
-                    <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400 tabular-nums">Founded · 2024</dt>
+                <div class="bg-brand-card/80 p-5">
+                    <dt class="text-xs font-medium text-slate-400 tabular-nums">Founded in 2024</dt>
                     <dd class="mt-1 font-heading text-base font-semibold text-white sm:text-lg">DustBowl.Games</dd>
                 </div>
-                <div class="p-4 sm:p-5">
-                    <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Focus</dt>
+                <div class="bg-brand-card/80 p-5">
+                    <dt class="text-xs font-medium text-slate-400">Primary focus</dt>
                     <dd class="mt-1 font-heading text-base font-semibold text-white sm:text-lg">Cloud &amp; K8s</dd>
                 </div>
             </dl>
@@ -966,12 +962,12 @@ function renderHomePage() {
 
 <!-- ─── Featured Systems ─────────────────────────────────────── -->
 <section class="border-t border-brand-line">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-            <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Live platforms &amp; systems</h2>
-            <a href="/portfolio/" class="shrink-0 text-sm font-semibold text-brand-accent hover:text-brand-accent-hover">All Systems &amp; Projects →</a>
+            <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Selected projects &amp; infrastructure</h2>
+            <a href="/portfolio/" class="shrink-0 text-sm font-semibold text-brand-accent hover:text-brand-accent-hover">View all projects →</a>
         </div>
-        <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
             ${data.projects.slice(0, 4).map(p => renderProjectCard(p)).join('')}
         </div>
     </div>
@@ -979,12 +975,11 @@ function renderHomePage() {
 
 <!-- ─── Closing Contact Strip ────────────────────────────────── -->
 <section class="border-t border-brand-line bg-brand-darker/40">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div class="max-w-2xl">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-[58ch]">
                 <h2 class="font-heading text-xl font-bold text-white sm:text-2xl">${escapeHtml(data.homeCtaTitle)}</h2>
                 <p class="mt-2 text-sm leading-relaxed text-slate-400 sm:text-base">${escapeHtml(data.homeCtaBody)}</p>
-                <p class="mt-2 font-mono text-xs text-slate-400">Hickory, NC &amp; Catawba County · Kubernetes · M365 · PowerShell · ~1 business day response</p>
             </div>
 
             <div class="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 shrink-0">
@@ -1032,30 +1027,23 @@ function renderResumeRolePrint(job) {
 }
 
 function renderResumePage() {
-    const metricBorders = [
-        'border-r border-b sm:border-b-0 border-brand-line',
-        'border-b sm:border-b-0 sm:border-r border-brand-line',
-        'border-r border-brand-line',
-        ''
-    ];
-
     const content = `
 <div id="resume-screen-view" class="print:hidden">
-<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
     <!-- Header -->
     <div class="flex flex-col gap-5 border-b border-brand-line pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="flex min-w-0 items-center gap-4">
             <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="96" height="116"
                  class="h-24 w-20 shrink-0 border border-brand-line object-cover object-[50%_22%] sm:h-28 sm:w-24" />
             <div class="min-w-0">
-                <h1 class="font-heading text-2xl font-bold text-white sm:text-4xl">${escapeHtml(data.name)}</h1>
+                <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.name)}</h1>
                 <p class="mt-1 text-sm text-slate-400 sm:text-base">${escapeHtml(data.role)} · ${escapeHtml(data.location)}</p>
             </div>
         </div>
         <!-- Resume Actions Bar -->
         <div class="flex shrink-0 flex-wrap items-center gap-2.5 print:hidden">
             <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Resume.pdf"
-               class="inline-flex min-h-[38px] items-center gap-2 border border-brand-accent bg-brand-accent px-4 py-2 text-xs font-bold text-brand-darker transition-colors hover:bg-brand-accent-hover"
+               class="inline-flex min-h-[38px] items-center gap-2 border border-brand-accent bg-brand-accent px-4 py-2 text-xs font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover"
                title="Download Resume PDF">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 <span>Download PDF</span>
@@ -1073,31 +1061,31 @@ function renderResumePage() {
     </div>
 
     <!-- Summary -->
-    <div class="py-5">
-        <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">${escapeHtml(data.shortBio)}</p>
+    <div class="py-6">
+        <p class="max-w-[62ch] text-base leading-relaxed text-slate-300">${escapeHtml(data.shortBio)}</p>
     </div>
 
     <!-- Operational Highlights / Metrics Strip -->
-    <div class="grid grid-cols-2 border border-brand-line bg-brand-card/50 sm:grid-cols-4 print:grid-cols-4">
-        ${data.metrics.map((m, i) => `
-            <div class="p-4 sm:p-5 ${metricBorders[i] || ''}">
-                <span class="block font-mono text-xl font-bold tracking-tight text-white tabular-nums sm:text-2xl">${escapeHtml(m.value)}</span>
-                <span class="mt-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-accent">${escapeHtml(m.label)}</span>
-                <p class="mt-2 text-xs leading-relaxed text-slate-400">${escapeHtml(m.sub)}</p>
+    <div class="grid grid-cols-2 gap-px border border-brand-line bg-brand-line sm:grid-cols-4 print:grid-cols-4">
+        ${data.metrics.map(m => `
+            <div class="bg-brand-card/80 p-5">
+                <span class="block font-heading text-2xl font-bold tracking-tight text-white tabular-nums sm:text-3xl">${escapeHtml(m.value)}</span>
+                <span class="mt-1 block text-sm font-medium text-brand-accent">${escapeHtml(m.label)}</span>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-400">${escapeHtml(m.sub)}</p>
             </div>`).join('')}
     </div>
 
     <!-- Experience timeline -->
-    <div class="mt-10">
+    <div class="mt-12">
         <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Experience</h2>
-        <div class="mt-4 divide-y divide-brand-line border-y border-brand-line">
+        <div class="mt-4 divide-y divide-brand-line border-t border-brand-line">
             ${data.experience.map(job => `
-                <article class="grid gap-2 py-6 md:grid-cols-[200px_1fr] md:gap-8">
-                    <div class="font-mono text-xs text-slate-400 tabular-nums">
-                        <div class="font-semibold text-slate-200">${escapeHtml(job.period)}</div>
+                <article class="grid gap-2 py-6 md:grid-cols-[190px_1fr] md:gap-8">
+                    <div class="text-xs text-slate-400 tabular-nums">
+                        <div class="font-medium text-slate-200">${escapeHtml(job.period)}</div>
                         ${job.location ? `<div class="mt-0.5 text-slate-400">${escapeHtml(job.location)}</div>` : ''}
                     </div>
-                    <div class="max-w-3xl">
+                    <div class="max-w-[33rem]">
                         <h3 class="font-heading text-lg font-semibold text-white">${escapeHtml(job.title)}</h3>
                         <p class="text-sm font-medium text-brand-accent">${escapeHtml(job.company)}</p>
                         ${job.summary ? `<p class="mt-2 text-sm leading-relaxed text-slate-300">${escapeHtml(job.summary)}</p>` : ''}
@@ -1110,59 +1098,59 @@ function renderResumePage() {
         </div>
     </div>
 
-    <!-- Education / development -->
-    <div class="mt-10">
-        <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Education &amp; Development</h2>
-        <div class="mt-4 grid gap-4 md:grid-cols-3">
-            ${data.education.map(ed => `
-                <div class="border border-brand-line bg-brand-card/50 p-5">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 class="font-heading text-base font-semibold text-white">${escapeHtml(ed.title)}</h3>
-                        <span class="font-mono text-xs text-brand-accent tabular-nums">${escapeHtml(ed.period)}</span>
-                    </div>
-                    ${ed.summary ? `<p class="mt-2 text-sm leading-relaxed text-slate-400">${escapeHtml(ed.summary)}</p>` : ''}
+    <!-- Skills grid (Distilled typographic columns, no stacked boxes) -->
+    <div class="mt-12">
+        <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Skills &amp; Technologies</h2>
+        <div class="mt-4 grid gap-x-10 gap-y-6 border-t border-brand-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
+            ${data.skills.map(group => `
+                <div>
+                    <h3 class="font-heading text-base font-semibold text-white">${escapeHtml(group.category)}</h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(group.skills.join(' · '))}</p>
                 </div>`).join('')}
         </div>
     </div>
 
-    <!-- Skills grid -->
-    <div class="mt-10">
-        <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Skills &amp; Technologies</h2>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            ${data.skills.map(group => `
-                <div class="border border-brand-line bg-brand-card/50 p-5">
-                    <h3 class="font-heading text-sm font-semibold text-white">${escapeHtml(group.category)}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-300">${escapeHtml(group.skills.join(' · '))}</p>
+    <!-- Education / development -->
+    <div class="mt-12">
+        <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Education &amp; Background</h2>
+        <div class="mt-4 grid gap-8 border-t border-brand-line pt-6 md:grid-cols-3">
+            ${data.education.map(ed => `
+                <div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="font-heading text-base font-semibold text-white">${escapeHtml(ed.title)}</h3>
+                        <span class="text-xs font-medium text-brand-accent tabular-nums">${escapeHtml(ed.period)}</span>
+                    </div>
+                    ${ed.summary ? `<p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(ed.summary)}</p>` : ''}
                 </div>`).join('')}
         </div>
     </div>
 
     <!-- Closing Row: Credentials & Portfolio -->
-    <div class="mt-10 grid gap-4 border-t border-brand-line pt-8 md:grid-cols-2">
-        <div class="flex flex-col justify-between gap-4 border border-brand-line bg-brand-card/50 p-5 sm:p-6">
-            <div>
+    <div class="mt-12 grid gap-8 border-t border-brand-line pt-8 md:grid-cols-2">
+        <div class="flex flex-col justify-between gap-4">
+            <div class="max-w-[52ch]">
                 <h2 class="font-heading text-lg font-semibold text-white">Certifications &amp; Badges</h2>
                 <p class="mt-1.5 text-sm leading-relaxed text-slate-400">
                     Active industry certifications published and verifiable on Credly for Microsoft, CompTIA, and vendor credentials.
                 </p>
             </div>
             <a href="https://www.credly.com/users/wyattjohnsontech" target="_blank" rel="noopener"
-               class="inline-flex min-h-[40px] items-center gap-2 self-start border border-brand-line bg-brand-darker px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/60 hover:text-white">
+               class="inline-flex min-h-[40px] items-center gap-2 self-start border border-brand-line bg-brand-card px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/60 hover:text-white">
                 <span>View Verified Badges on Credly</span>
                 <svg class="h-4 w-4 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
             </a>
         </div>
 
-        <div class="flex flex-col justify-between gap-4 border border-brand-line bg-brand-card/50 p-5 sm:p-6">
-            <div>
-                <h2 class="font-heading text-lg font-semibold text-white">See the Infrastructure in Action</h2>
-                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+        <div class="flex flex-col justify-between gap-4">
+            <div class="max-w-[52ch]">
+                <h2 class="font-heading text-lg font-semibold text-white">Projects &amp; Infrastructure</h2>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-400">
                     ${escapeHtml(data.resumePortfolioCtaBody)}
                 </p>
             </div>
             <a href="/portfolio/"
                class="inline-flex min-h-[40px] items-center gap-2 self-start bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
-                <span>Explore Live Infrastructure &amp; Projects →</span>
+                <span>Explore Projects &amp; Infrastructure →</span>
             </a>
         </div>
     </div>
@@ -1297,10 +1285,10 @@ function renderResumePage() {
 
 function renderPortfolioPage() {
     const content = `
-<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
     <div class="border-b border-brand-line">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div class="max-w-2xl pb-1 lg:pb-5">
+            <div class="max-w-[58ch] pb-1 lg:pb-5">
                 <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.portfolioTitle)}</h1>
                 <p class="mt-2.5 text-base leading-relaxed text-slate-300">${escapeHtml(data.portfolioIntro)}</p>
             </div>
@@ -1321,14 +1309,14 @@ function renderPortfolioPage() {
         </div>
     </div>
 
-    <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3" id="portfolio-grid">
+    <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3" id="portfolio-grid">
         ${data.projects.map(p => renderProjectCard(p, { headingTag: 'h2' })).join('')}
     </div>
 
     <!-- Closing CTA -->
-    <div class="mt-10 border-t border-brand-line pt-8">
-        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div class="max-w-2xl">
+    <div class="mt-12 border-t border-brand-line pt-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-[58ch]">
                 <h2 class="font-heading text-xl font-bold text-white sm:text-2xl">${escapeHtml(data.portfolioCtaTitle)}</h2>
                 <p class="mt-2 text-sm leading-relaxed text-slate-400 sm:text-base">${escapeHtml(data.portfolioCtaBody)}</p>
             </div>
@@ -1364,17 +1352,17 @@ function renderContactPage() {
     const discord = data.socials.find(s => s.icon === 'discord');
 
     const content = `
-<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+<section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
     <!-- Header -->
-    <div class="max-w-2xl">
+    <div class="max-w-[56ch]">
         <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.contactTitle)}</h1>
         <p class="mt-3 text-base leading-relaxed text-slate-300">${escapeHtml(data.contactIntro)}</p>
     </div>
 
     <!-- Direct Outreach Channels -->
-    <div class="mt-7 grid gap-4 md:grid-cols-2">
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
         <a href="${escapeHtml(linkedin.url)}" target="_blank" rel="noopener"
-           class="group flex flex-col justify-between border border-brand-accent/40 bg-brand-card/90 p-6 transition-colors hover:border-brand-accent hover:bg-brand-card">
+           class="group flex flex-col justify-between border border-brand-accent/40 bg-brand-card/85 p-6 transition-colors hover:border-brand-accent hover:bg-brand-card">
             <div>
                 <div class="flex items-center gap-3">
                     <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-accent/30 bg-brand-darker text-brand-accent" aria-hidden="true">
@@ -1385,12 +1373,12 @@ function renderContactPage() {
                         <span class="block font-mono text-xs text-slate-400">in/wyatt-johnson-479342347</span>
                     </div>
                 </div>
-                <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-slate-300">
                     Best channel for hiring managers, engineering leads, and infrastructure consulting inquiries. Direct messages are screened daily without automated form spam.
                 </p>
             </div>
             <div class="mt-6 flex flex-col gap-3 border-t border-brand-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <span class="font-mono text-xs text-slate-400">Response: ~1 business day</span>
+                <span class="text-xs text-slate-400">Response: ~1 business day</span>
                 <span class="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap bg-brand-accent px-4 py-2 text-xs font-semibold text-brand-darker transition-colors group-hover:bg-brand-accent-hover">
                     Connect on LinkedIn ↗
                 </span>
@@ -1398,7 +1386,7 @@ function renderContactPage() {
         </a>
 
         <a href="${escapeHtml(discord.url)}" target="_blank" rel="noopener"
-           class="group flex flex-col justify-between border border-brand-line bg-brand-card/75 p-6 transition-colors hover:border-brand-accent/50 hover:bg-brand-card">
+           class="group flex flex-col justify-between border border-brand-line bg-brand-card/65 p-6 transition-colors hover:border-brand-accent/50 hover:bg-brand-card">
             <div>
                 <div class="flex items-center gap-3">
                     <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-line bg-brand-darker text-brand-accent" aria-hidden="true">
@@ -1409,12 +1397,12 @@ function renderContactPage() {
                         <span class="block font-mono text-xs text-slate-400">discord.dustbowl.games</span>
                     </div>
                 </div>
-                <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                <p class="mt-4 max-w-[52ch] text-sm leading-relaxed text-slate-300">
                     Fastest path for real-time technical conversation, bare-metal Kubernetes and self-hosting discussions, DustBowl.Games infrastructure questions, or informal pings.
                 </p>
             </div>
             <div class="mt-6 flex flex-col gap-3 border-t border-brand-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <span class="font-mono text-xs text-slate-400">Public community server</span>
+                <span class="text-xs text-slate-400">Public community server</span>
                 <span class="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border border-brand-line bg-brand-darker px-4 py-2 text-xs font-semibold text-slate-200 transition-colors group-hover:border-brand-accent/50 group-hover:text-white">
                     Join the Discord ↗
                 </span>
@@ -1430,7 +1418,7 @@ function renderContactPage() {
                 ${(data.contactScope || []).map(item => `
                     <div class="py-4">
                         <h3 class="font-heading text-sm font-semibold text-white sm:text-base">${escapeHtml(item.title)}</h3>
-                        <p class="mt-1 text-sm leading-relaxed text-slate-400">${escapeHtml(item.detail)}</p>
+                        <p class="mt-1 max-w-[54ch] text-sm leading-relaxed text-slate-400">${escapeHtml(item.detail)}</p>
                     </div>`).join('')}
             </div>
         </div>
@@ -1441,7 +1429,7 @@ function renderContactPage() {
                 ${(data.contactPrep || []).map(item => `
                     <div class="py-4">
                         <h3 class="font-heading text-sm font-semibold text-slate-200 sm:text-base">${escapeHtml(item.label)}</h3>
-                        <p class="mt-1 text-sm leading-relaxed text-slate-400">${escapeHtml(item.detail)}</p>
+                        <p class="mt-1 max-w-[54ch] text-sm leading-relaxed text-slate-400">${escapeHtml(item.detail)}</p>
                     </div>`).join('')}
             </div>
         </div>

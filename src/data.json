@@ -5,7 +5,7 @@
   "name": "Wyatt Johnson",
   "role": "Infrastructure & Automation Engineer",
   "location": "Hickory, NC",
-  "version": "20261226.4",
+  "version": "20261226.5",
   "photo": "/images/wyatt.jpg",
   "photoAlt": "Wyatt Johnson",
   "tagline": "I run and automate the systems behind small businesses and DustBowl.Games, from Microsoft 365 and client networks to Kubernetes.",
@@ -265,10 +265,10 @@
     }
   ],
   "metrics": [
-    { "value": "7+", "label": "Years Experience", "sub": "Systems engineering & infrastructure" },
-    { "value": "1,000+", "label": "Fleet Endpoints", "sub": "RMM monitoring, patching & compliance" },
-    { "value": "60+", "label": "Containers Running", "sub": "Bare-metal RKE2 homelab cluster" },
-    { "value": "99.6%", "label": "Service Uptime", "sub": "Production & self-hosted platforms" }
+    { "value": "7+", "label": "Years experience", "sub": "Systems engineering & MSP operations" },
+    { "value": "1,000+", "label": "Managed endpoints", "sub": "RMM patching & fleet compliance" },
+    { "value": "60+", "label": "Active containers", "sub": "Bare-metal RKE2 homelab cluster" },
+    { "value": "99.6%", "label": "Service uptime", "sub": "Production & self-hosted platforms" }
   ],
   "projectCategories": [
     "All",
@@ -285,7 +285,6 @@
       "description": "I started and operate this game server hosting platform on my own Kubernetes cluster. The site runs on Blazor Server with CloudNativePG, Helm, and Gitea CI/CD.",
       "tech": ["Kubernetes", "Blazor", "PostgreSQL", "Helm", "Traefik"],
       "url": "https://dustbowl.games",
-      "badgeText": "Owner",
       "icon": "server",
       "detail": {
         "subtitle": "Game infrastructure on Kubernetes",
