@@ -1,6 +1,6 @@
 # Wyatt Johnson — Portfolio & Resume
 
-Static portfolio and Executive CV for Wyatt Johnson, Infrastructure & Automation Engineer in Hickory, NC.
+Static portfolio and technical resume for Wyatt Johnson, Infrastructure & Automation Engineer in Hickory, NC.
 
 Live site: https://wyattjohnsontech.github.io/
 

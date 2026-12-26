@@ -50,28 +50,7 @@ function socialIcon(key, sizeClass = 'h-5 w-5') {
     }
 }
 
-function renderSocialLinks({ variant = 'icons', className = '', items = data.socials } = {}) {
-    if (variant === 'strip') {
-        return `
-    <div class="grid gap-px border border-brand-line bg-brand-line sm:grid-cols-2 lg:grid-cols-4 ${className}">
-        ${items.map(s => `
-            <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener"
-               class="group flex min-w-0 flex-col justify-between bg-brand-card/75 p-5 transition-colors hover:bg-brand-card">
-                <div>
-                    <div class="flex items-center justify-between gap-3">
-                        <span class="inline-flex items-center gap-2.5 font-heading text-base font-semibold text-white transition-colors group-hover:text-brand-accent">
-                            <span class="shrink-0 text-brand-accent" aria-hidden="true">${socialIcon(s.icon)}</span>
-                            <span>${escapeHtml(s.name)}</span>
-                        </span>
-                        <svg class="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                    </div>
-                    ${s.blurb ? `<p class="mt-2.5 text-xs leading-relaxed text-slate-400">${escapeHtml(s.blurb)}</p>` : ''}
-                </div>
-                ${s.handle ? `<span class="mt-4 block border-t border-brand-line pt-2.5 font-mono text-[11px] text-slate-400 transition-colors group-hover:text-slate-300">${escapeHtml(s.handle)}</span>` : ''}
-            </a>`).join('')}
-    </div>`;
-    }
-
+function renderSocialLinks({ className = '', items = data.socials } = {}) {
     return `
     <div class="flex flex-wrap items-center gap-1 ${className}">
         ${items.map(s => `
@@ -962,7 +941,7 @@ function renderHomePage() {
     const content = `
 <!-- ─── Hero ─────────────────────────────────────────────────── -->
 <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-    <div class="grid items-center gap-8 lg:grid-cols-[1fr_264px]">
+    <div class="grid items-center gap-8 lg:grid-cols-[1fr_288px] lg:gap-12">
         <div class="min-w-0">
             <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 ${escapeHtml(data.name)}
@@ -976,9 +955,9 @@ function renderHomePage() {
             </p>
 
             <div class="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-                <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Systems_Infrastructure_Engineer_Resume.pdf"
+                <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Resume.pdf"
                    class="col-span-2 inline-flex min-h-[42px] items-center justify-center bg-brand-accent px-5 py-2.5 text-center text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
-                    Download Executive PDF
+                    Download Resume PDF
                 </a>
                 <a href="/resume/"
                    class="inline-flex min-h-[42px] items-center justify-center border border-brand-line bg-brand-card px-4 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
@@ -995,14 +974,10 @@ function renderHomePage() {
             </div>
         </div>
 
-        <!-- Compact Portrait & Cluster Spec -->
-        <div class="w-full max-w-[264px]">
-            <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="264" height="280"
-                 class="w-full aspect-[4/4.2] border border-brand-line object-cover object-top" />
-            <div class="flex items-center justify-between border-x border-b border-brand-line bg-brand-darker/80 px-3 py-2 font-mono text-[11px] text-slate-400">
-                <span>6-node RKE2 · Harvester</span>
-                <span class="text-emerald-400">Live</span>
-            </div>
+        <!-- Portrait -->
+        <div class="w-full sm:w-64 lg:w-full">
+            <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="288" height="360"
+                 class="w-full aspect-[4/5] border border-brand-line object-cover object-[50%_22%]" />
         </div>
     </div>
 </section>
@@ -1124,20 +1099,20 @@ function renderResumePage() {
     <!-- Header -->
     <div class="flex flex-col gap-5 border-b border-brand-line pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="flex min-w-0 items-center gap-4">
-            <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="96" height="96"
-                 class="h-20 w-20 shrink-0 border border-brand-line object-cover object-top sm:h-24 sm:w-24" />
+            <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="96" height="116"
+                 class="h-24 w-20 shrink-0 border border-brand-line object-cover object-[50%_22%] sm:h-28 sm:w-24" />
             <div class="min-w-0">
                 <h1 class="font-heading text-2xl font-bold text-white sm:text-4xl">${escapeHtml(data.name)}</h1>
                 <p class="mt-1 text-sm text-slate-400 sm:text-base">${escapeHtml(data.role)} · ${escapeHtml(data.location)}</p>
             </div>
         </div>
-        <!-- Executive Actions Bar -->
+        <!-- Resume Actions Bar -->
         <div class="flex shrink-0 flex-wrap items-center gap-2.5 print:hidden">
-            <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Systems_Infrastructure_Engineer_Resume.pdf"
+            <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Resume.pdf"
                class="inline-flex min-h-[38px] items-center gap-2 border border-brand-accent bg-brand-accent px-4 py-2 text-xs font-bold text-brand-darker transition-colors hover:bg-brand-accent-hover"
-               title="Download Verified Executive PDF">
+               title="Download Resume PDF">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span>Download Executive PDF</span>
+                <span>Download PDF</span>
             </a>
             <button type="button" onclick="window.print()"
                     class="inline-flex min-h-[38px] items-center gap-1.5 border border-brand-line bg-brand-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white"
@@ -1248,7 +1223,7 @@ function renderResumePage() {
 </section>
 </div>
 
-<!-- ─── Executive Print & PDF Document (Publication-Grade 2-Page Executive CV) ─── -->
+<!-- ─── Print & PDF Resume Document (2-Page Layout) ─── -->
 <div id="executive-print-resume">
     <!-- ════════ PAGE 1: Profile, Core Competencies, Senior Operations ════════ -->
     <div class="print-page print-page-1">
@@ -1451,50 +1426,36 @@ function renderPortfolioPage() {
 function renderContactPage() {
     const linkedin = data.socials.find(s => s.icon === 'linkedin');
     const discord = data.socials.find(s => s.icon === 'discord');
-    const verificationProfiles = data.socials.filter(s => s.icon !== 'linkedin' && s.icon !== 'discord');
 
     const content = `
 <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <!-- Top Header & Operational Availability -->
-    <div class="flex flex-col gap-5 border-b border-brand-line pb-7 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-2xl">
-            <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.contactTitle)}</h1>
-            <p class="mt-3 text-base leading-relaxed text-slate-300">${escapeHtml(data.contactIntro)}</p>
-        </div>
-
-        <div class="shrink-0 border border-brand-line bg-brand-darker/80 px-4 py-3 font-mono text-xs lg:text-right">
-            <div class="text-slate-200">${escapeHtml(data.contactAvailability)}</div>
-            <div class="mt-1 inline-flex items-center gap-1.5 text-emerald-400">
-                <span class="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                <span>${escapeHtml(data.contactResponse)}</span>
-            </div>
-        </div>
+    <!-- Header -->
+    <div class="max-w-2xl">
+        <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.contactTitle)}</h1>
+        <p class="mt-3 text-base leading-relaxed text-slate-300">${escapeHtml(data.contactIntro)}</p>
     </div>
 
-    <!-- Primary Direct Outreach Channels -->
+    <!-- Direct Outreach Channels -->
     <div class="mt-7 grid gap-4 md:grid-cols-2">
         <a href="${escapeHtml(linkedin.url)}" target="_blank" rel="noopener"
            class="group flex flex-col justify-between border border-brand-accent/40 bg-brand-card/90 p-6 transition-colors hover:border-brand-accent hover:bg-brand-card">
             <div>
-                <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-accent/30 bg-brand-darker text-brand-accent" aria-hidden="true">
-                            ${socialIcon('linkedin')}
-                        </span>
-                        <div>
-                            <h2 class="font-heading text-lg font-semibold text-white transition-colors group-hover:text-brand-accent">LinkedIn</h2>
-                            <span class="block font-mono text-xs text-slate-400">in/wyatt-johnson-479342347</span>
-                        </div>
+                <div class="flex items-center gap-3">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-accent/30 bg-brand-darker text-brand-accent" aria-hidden="true">
+                        ${socialIcon('linkedin')}
+                    </span>
+                    <div>
+                        <h2 class="font-heading text-lg font-semibold text-white transition-colors group-hover:text-brand-accent">LinkedIn</h2>
+                        <span class="block font-mono text-xs text-slate-400">in/wyatt-johnson-479342347</span>
                     </div>
-                    <span class="shrink-0 border border-brand-accent/35 bg-brand-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-accent">Primary</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-slate-300">
                     Best channel for hiring managers, engineering leads, and infrastructure consulting inquiries. Direct messages are screened daily without automated form spam.
                 </p>
             </div>
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-brand-line pt-4">
-                <span class="font-mono text-xs text-slate-400">Direct message · Screened daily</span>
-                <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap bg-brand-accent px-4 py-2 text-xs font-semibold text-brand-darker transition-colors group-hover:bg-brand-accent-hover">
+            <div class="mt-6 flex flex-col gap-3 border-t border-brand-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="font-mono text-xs text-slate-400">Response: ~1 business day</span>
+                <span class="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap bg-brand-accent px-4 py-2 text-xs font-semibold text-brand-darker transition-colors group-hover:bg-brand-accent-hover">
                     Connect on LinkedIn ↗
                 </span>
             </div>
@@ -1503,36 +1464,33 @@ function renderContactPage() {
         <a href="${escapeHtml(discord.url)}" target="_blank" rel="noopener"
            class="group flex flex-col justify-between border border-brand-line bg-brand-card/75 p-6 transition-colors hover:border-brand-accent/50 hover:bg-brand-card">
             <div>
-                <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-line bg-brand-darker text-brand-accent" aria-hidden="true">
-                            ${socialIcon('discord')}
-                        </span>
-                        <div>
-                            <h2 class="font-heading text-lg font-semibold text-white transition-colors group-hover:text-brand-accent">DustBowl Discord</h2>
-                            <span class="block font-mono text-xs text-slate-400">discord.dustbowl.games</span>
-                        </div>
+                <div class="flex items-center gap-3">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-line bg-brand-darker text-brand-accent" aria-hidden="true">
+                        ${socialIcon('discord')}
+                    </span>
+                    <div>
+                        <h2 class="font-heading text-lg font-semibold text-white transition-colors group-hover:text-brand-accent">DustBowl Discord</h2>
+                        <span class="block font-mono text-xs text-slate-400">discord.dustbowl.games</span>
                     </div>
-                    <span class="shrink-0 border border-brand-line bg-brand-darker px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-300">Real-Time</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-slate-300">
                     Fastest path for real-time technical conversation, bare-metal Kubernetes and self-hosting discussions, DustBowl.Games infrastructure questions, or informal pings.
                 </p>
             </div>
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-brand-line pt-4">
+            <div class="mt-6 flex flex-col gap-3 border-t border-brand-line pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <span class="font-mono text-xs text-slate-400">Public community server</span>
-                <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-brand-line bg-brand-darker px-4 py-2 text-xs font-semibold text-slate-200 transition-colors group-hover:border-brand-accent/50 group-hover:text-white">
+                <span class="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border border-brand-line bg-brand-darker px-4 py-2 text-xs font-semibold text-slate-200 transition-colors group-hover:border-brand-accent/50 group-hover:text-white">
                     Join the Discord ↗
                 </span>
             </div>
         </a>
     </div>
 
-    <!-- Engagement Scope & Outreach Context Ledger -->
-    <div class="mt-10 grid gap-8 border-t border-brand-line pt-8 lg:grid-cols-[1.15fr_1fr]">
+    <!-- Engagement Scope & Outreach Context -->
+    <div class="mt-10 grid gap-8 border-t border-brand-line pt-8 lg:grid-cols-2">
         <div>
             <h2 class="font-heading text-xl font-semibold text-white">Where I can help</h2>
-            <div class="mt-4 divide-y divide-brand-line border-y border-brand-line">
+            <div class="mt-4 divide-y divide-brand-line border-t border-brand-line">
                 ${(data.contactScope || []).map(item => `
                     <div class="py-4">
                         <h3 class="font-heading text-sm font-semibold text-white sm:text-base">${escapeHtml(item.title)}</h3>
@@ -1541,42 +1499,15 @@ function renderContactPage() {
             </div>
         </div>
 
-        <div class="flex flex-col justify-between">
-            <div>
-                <h2 class="font-heading text-xl font-semibold text-white">Helpful context to include</h2>
-                <div class="mt-4 divide-y divide-brand-line border-y border-brand-line">
-                    ${(data.contactPrep || []).map(item => `
-                        <div class="py-4">
-                            <h3 class="font-heading text-sm font-semibold text-slate-200 sm:text-base">${escapeHtml(item.label)}</h3>
-                            <p class="mt-1 text-sm leading-relaxed text-slate-400">${escapeHtml(item.detail)}</p>
-                        </div>`).join('')}
-                </div>
+        <div>
+            <h2 class="font-heading text-xl font-semibold text-white">Helpful context to include</h2>
+            <div class="mt-4 divide-y divide-brand-line border-t border-brand-line">
+                ${(data.contactPrep || []).map(item => `
+                    <div class="py-4">
+                        <h3 class="font-heading text-sm font-semibold text-slate-200 sm:text-base">${escapeHtml(item.label)}</h3>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-400">${escapeHtml(item.detail)}</p>
+                    </div>`).join('')}
             </div>
-
-            <div class="mt-5 flex flex-col gap-3 border border-brand-line bg-brand-darker/80 p-4 sm:flex-row sm:items-center sm:justify-between">
-                <span class="text-xs leading-relaxed text-slate-300">Need a forwardable summary for a hiring lead or team?</span>
-                <div class="flex shrink-0 flex-wrap items-center gap-3">
-                    <a href="/Wyatt_Johnson_Resume.pdf" download="Wyatt_Johnson_Systems_Infrastructure_Engineer_Resume.pdf"
-                       class="font-mono text-xs font-semibold text-brand-accent transition-colors hover:text-brand-accent-hover">
-                        Executive PDF ↓
-                    </a>
-                    <span class="text-slate-600" aria-hidden="true">·</span>
-                    <a href="/resume/" class="font-mono text-xs font-medium text-slate-300 transition-colors hover:text-white">
-                        Full Resume →
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Verified Profiles & Live Platforms -->
-    <div class="mt-10 border-t border-brand-line pt-8">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 class="font-heading text-xl font-semibold text-white">Verified profiles &amp; platforms</h2>
-            <span class="font-mono text-xs text-slate-400">Code repositories, vendor credentials, and live infrastructure</span>
-        </div>
-        <div class="mt-4">
-            ${renderSocialLinks({ variant: 'strip', items: verificationProfiles })}
         </div>
     </div>
 </section>`;

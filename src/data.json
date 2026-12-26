@@ -5,7 +5,7 @@
   "name": "Wyatt Johnson",
   "role": "Infrastructure & Automation Engineer",
   "location": "Hickory, NC",
-  "version": "20261226.2",
+  "version": "20261226.3",
   "photo": "/images/wyatt.jpg",
   "photoAlt": "Wyatt Johnson",
   "tagline": "I run and automate the systems behind small businesses and DustBowl.Games, from Microsoft 365 and client networks to Kubernetes.",
@@ -18,21 +18,19 @@
   "portfolioCtaTitle": "Have an infrastructure or automation challenge?",
   "portfolioCtaBody": "Whether you need to stabilize Kubernetes, automate Windows/M365 fleets with PowerShell, or architect private cloud workloads, let's talk.",
   "contactTitle": "Let's discuss your infrastructure.",
-  "contactIntro": "For senior infrastructure roles, Kubernetes or Microsoft 365 architecture work, and automation consulting, LinkedIn is the fastest way to reach me. You can also connect in real time via the DustBowl Discord.",
-  "contactAvailability": "Hickory, NC · Catawba County & Remote",
-  "contactResponse": "Typical response: ~1 business day",
+  "contactIntro": "For infrastructure roles, Kubernetes or Microsoft 365 work, and automation consulting, LinkedIn is the fastest way to reach me. You can also connect via the DustBowl Discord.",
   "contactScope": [
     {
       "title": "Enterprise & MSP Infrastructure",
-      "detail": "Windows Server, Active Directory, Group Policy, hybrid Microsoft 365 and Azure environments, and SonicWall or UniFi network security across client fleets."
+      "detail": "Windows Server, Active Directory, Group Policy, hybrid Microsoft 365 / Azure, and SonicWall or UniFi network security."
     },
     {
       "title": "Fleet Automation & Endpoint Compliance",
-      "detail": "PowerShell automation modules, RMM patch orchestration, Intune and Autopilot onboarding, Conditional Access baselines, and CIS / ITIL operations."
+      "detail": "PowerShell automation modules, RMM patch orchestration, Intune / Autopilot onboarding, Conditional Access, and CIS / ITIL operations."
     },
     {
       "title": "Bare-Metal Kubernetes & Self-Hosting",
-      "detail": "Harvester HCI, multi-node RKE2 clusters, Longhorn distributed storage, CloudNativePG high-availability PostgreSQL, Traefik ingress, and GitOps delivery."
+      "detail": "Harvester HCI, multi-node RKE2 clusters, Longhorn storage, CloudNativePG high-availability PostgreSQL, Traefik, and GitOps."
     }
   ],
   "contactPrep": [
@@ -269,7 +267,7 @@
     { "value": "7+", "label": "Years Experience", "sub": "Systems engineering & infrastructure" },
     { "value": "1,000+", "label": "Fleet Endpoints", "sub": "RMM monitoring, patching & compliance" },
     { "value": "60+", "label": "Containers Running", "sub": "Bare-metal RKE2 homelab cluster" },
-    { "value": "99.9%+", "label": "Service Uptime", "sub": "Production & self-hosted platforms" }
+    { "value": "99.6%", "label": "Service Uptime", "sub": "Production & self-hosted platforms" }
   ],
   "projectCategories": [
     "All",
@@ -292,7 +290,7 @@
         "subtitle": "Game infrastructure on Kubernetes",
         "overview": "DustBowl.Games is a live multiplayer and game server hosting community operated on top of bare-metal Kubernetes. The platform automates fleet provisioning, DDoS mitigation, and database backups.",
         "stats": [
-          { "value": "99.9%", "label": "Fleet Uptime" },
+          { "value": "99.6%", "label": "Fleet Uptime" },
           { "value": "15+", "label": "Active Game Nodes" },
           { "value": "HA", "label": "PostgreSQL DB" }
         ],
@@ -505,25 +503,25 @@
       "category": "Hosted Platforms",
       "slug": "wyattjohnson-site",
       "tagline": "Zero-overhead static portfolio on GitHub Pages",
-      "description": "This site: zero-dependency static HTML built from a single JSON source of truth with Tailwind CSS, print-ready Executive CV, and automated GitHub Actions deployment to GitHub Pages.",
+      "description": "This site: zero-dependency static HTML built from a single JSON source of truth with Tailwind CSS, print-ready PDF resume, and automated GitHub Actions deployment to GitHub Pages.",
       "tech": ["HTML5", "Tailwind CSS", "Node.js", "GitHub Actions", "GitHub Pages"],
       "icon": "cube",
       "detail": {
         "subtitle": "Static architecture on GitHub Pages",
-        "overview": "Wyatt Johnson's portfolio and Executive CV site runs on GitHub Pages with zero runtime servers, containers, or databases. A lightweight zero-dependency Node build compiles a single JSON data model into static HTML routes, sitemap metadata, and a print-ready 2-page PDF CV.",
+        "overview": "Wyatt Johnson's portfolio and resume site runs on GitHub Pages with zero runtime servers, containers, or databases. A lightweight zero-dependency Node build compiles a single JSON data model into static HTML routes, sitemap metadata, and a print-ready 2-page PDF resume.",
         "stats": [
           { "value": "100%", "label": "Static HTML" },
           { "value": "0", "label": "Server Overhead" },
           { "value": "CI/CD", "label": "GitHub Actions" }
         ],
-        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│        GitHub Git Push  →  GitHub Actions Workflow      │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Build: node scripts/build.mjs)\n┌────────────────────────────▼────────────────────────────┐\n│           GitHub Pages Global CDN (HTTPS / Edge)        │\n├─────────────────────────────────────────────────────────┤\n│  • Single JSON Source of Truth (src/data.json)          │\n│  • Static HTML + Tailwind CSS + Print Executive CV PDF  │\n│  • Custom 404.html, Sitemap XML & Zero Server Overhead  │\n└─────────────────────────────────────────────────────────┘",
+        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│        GitHub Git Push  →  GitHub Actions Workflow      │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Build: node scripts/build.mjs)\n┌────────────────────────────▼────────────────────────────┐\n│           GitHub Pages Global CDN (HTTPS / Edge)        │\n├─────────────────────────────────────────────────────────┤\n│  • Single JSON Source of Truth (src/data.json)          │\n│  • Static HTML + Tailwind CSS + 2-Page Print PDF Resume │\n│  • Custom 404.html, Sitemap XML & Zero Server Overhead  │\n└─────────────────────────────────────────────────────────┘",
         "sections": [
           {
             "heading": "Key Highlights",
             "items": [
               "Zero-dependency static generation from src/data.json for instant first paint and SEO indexability",
               "Automated GitHub Actions workflow building and deploying directly to GitHub Pages on every push",
-              "CSS-only detail modals, category filtering, keyboard accessibility, and a 2-page @media print Executive CV"
+              "CSS-only detail modals, category filtering, keyboard accessibility, and a 2-page @media print resume layout"
             ]
           }
         ],
