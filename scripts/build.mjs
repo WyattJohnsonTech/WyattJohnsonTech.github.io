@@ -1032,9 +1032,11 @@ function renderResumePage() {
 <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
     <!-- Header -->
     <div class="flex flex-col gap-5 border-b border-brand-line pb-6 lg:flex-row lg:items-end lg:justify-between">
-        <div class="flex min-w-0 items-center gap-4">
-            <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="96" height="116"
-                 class="h-24 w-20 shrink-0 border border-brand-line object-cover object-[50%_22%] sm:h-28 sm:w-24" />
+        <div class="flex min-w-0 items-center gap-4 sm:gap-5">
+            <div class="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-brand-line bg-brand-darker sm:h-24 sm:w-24">
+                <img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.photoAlt)}" width="96" height="96"
+                     class="absolute left-1/2 -top-[24%] w-[155%] max-w-none -translate-x-1/2 select-none" />
+            </div>
             <div class="min-w-0">
                 <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.name)}</h1>
                 <p class="mt-1 text-sm text-slate-400 sm:text-base">${escapeHtml(data.role)} · ${escapeHtml(data.location)}</p>
