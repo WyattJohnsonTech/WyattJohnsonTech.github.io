@@ -15,12 +15,12 @@
             btn.addEventListener('click', function () {
                 var selected = this.getAttribute('data-cat');
                 buttons.forEach(function (b) {
-                    b.classList.remove('border-brand-accent', 'bg-brand-accent/10', 'text-brand-accent', '!text-brand-accent');
-                    b.classList.add('border-brand-line', 'bg-brand-card', 'text-slate-300');
+                    b.classList.remove('border-brand-accent', 'text-white');
+                    b.classList.add('border-transparent', 'text-slate-400');
                     b.setAttribute('aria-pressed', 'false');
                 });
-                this.classList.remove('border-brand-line', 'bg-brand-card', 'text-slate-300');
-                this.classList.add('border-brand-accent', 'bg-brand-accent/10', 'text-brand-accent');
+                this.classList.remove('border-transparent', 'text-slate-400');
+                this.classList.add('border-brand-accent', 'text-white');
                 this.setAttribute('aria-pressed', 'true');
 
                 cards.forEach(function (card) {

@@ -5,16 +5,17 @@
   "name": "Wyatt Johnson",
   "role": "Infrastructure & Automation Engineer",
   "location": "Hickory, NC",
-  "version": "20261226.3",
+  "version": "20261226.4",
   "photo": "/images/wyatt.jpg",
   "photoAlt": "Wyatt Johnson",
   "tagline": "I run and automate the systems behind small businesses and DustBowl.Games, from Microsoft 365 and client networks to Kubernetes.",
   "shortBio": "I'm an infrastructure engineer in Hickory, NC. I came up through MSP support, systems administration, and client infrastructure work. In 2024, I started DustBowl.Games to build and operate my own cloud, DevOps, and Kubernetes stack.",
-  "executiveSummary": "Infrastructure and automation engineer with 7+ years of experience across enterprise MSP operations, systems administration, hybrid cloud architectures, and bare-metal Kubernetes. Proven background designing and maintaining high-availability compute, storage, Active Directory, Microsoft 365, and network security across business-critical client fleets. Founder of DustBowl.Games, architecting and operating production workloads on an automated multi-node RKE2 and Harvester HCI bare-metal platform.",
+  "resumeSummary": "Infrastructure and automation engineer in Hickory, NC with 7+ years of experience across MSP operations, Windows and Linux administration, networking, Microsoft 365, and PowerShell fleet automation. Founder of DustBowl.Games, building and running production workloads on a self-hosted 6-node RKE2 Kubernetes and Harvester HCI bare-metal cluster.",
   "localWork": "I work across infrastructure, automation, networking, and self-hosting for teams in Hickory and the Catawba County area.",
   "homeCtaTitle": "Bring me the system that needs less babysitting.",
   "homeCtaBody": "I help organizations untangle complex infrastructure, automate repeat workflows, harden Kubernetes, and deploy reliable self-hosted platforms with automated recovery.",
-  "portfolioIntro": "This is the production infrastructure I operate: DustBowl.Games and the bare-metal Kubernetes platform underneath it. Open a project for architecture diagrams, tooling, and operational metrics.",
+  "portfolioTitle": "Projects & Infrastructure",
+  "portfolioIntro": "Self-hosted platforms, bare-metal Kubernetes infrastructure, and fleet automation work. Select any project for architecture diagrams and stack details.",
   "portfolioCtaTitle": "Have an infrastructure or automation challenge?",
   "portfolioCtaBody": "Whether you need to stabilize Kubernetes, automate Windows/M365 fleets with PowerShell, or architect private cloud workloads, let's talk.",
   "contactTitle": "Let's discuss your infrastructure.",
@@ -271,14 +272,14 @@
   ],
   "projectCategories": [
     "All",
-    "Kubernetes & Infra",
-    "Cloud & Automation",
-    "Hosted Platforms"
+    "Infrastructure",
+    "Automation",
+    "Platforms"
   ],
   "projects": [
     {
       "name": "DustBowl.Games",
-      "category": "Hosted Platforms",
+      "category": "Platforms",
       "slug": "dustbowl-games",
       "tagline": "Community game server hosting",
       "description": "I started and operate this game server hosting platform on my own Kubernetes cluster. The site runs on Blazor Server with CloudNativePG, Helm, and Gitea CI/CD.",
@@ -313,7 +314,7 @@
     },
     {
       "name": "Homelab & Cluster",
-      "category": "Kubernetes & Infra",
+      "category": "Infrastructure",
       "slug": "homelab",
       "tagline": "The infrastructure behind it all",
       "description": "Harvester HCI supports a 6-node RKE2 cluster that hosts 60+ services, distributed storage, HA databases, GitOps, and monitoring.",
@@ -404,7 +405,7 @@
     },
     {
       "name": "PowerShell RMM & Patch Engine",
-      "category": "Cloud & Automation",
+      "category": "Automation",
       "slug": "powershell-rmm",
       "tagline": "Automated fleet maintenance & compliance",
       "description": "Custom PowerShell automation modules and RMM workflows managing patch compliance, software delivery, and automated remediation across 1,000+ endpoints.",
@@ -436,7 +437,7 @@
     },
     {
       "name": "Microsoft 365 & Zero-Trust Fleet",
-      "category": "Cloud & Automation",
+      "category": "Automation",
       "slug": "m365-zero-trust",
       "tagline": "Cloud identity & conditional access",
       "description": "Full-stack Microsoft 365, Entra ID, and Intune MDM implementations with strict Conditional Access, MFA, and automated onboarding.",
@@ -468,7 +469,7 @@
     },
     {
       "name": "Edge WireGuard Anti-DDoS Proxy",
-      "category": "Kubernetes & Infra",
+      "category": "Infrastructure",
       "slug": "wireguard-proxy",
       "tagline": "Low-latency game traffic shielding",
       "description": "Dedicated high-bandwidth edge node running WireGuard encapsulation with eBPF/XDP packet filtering to shield downstream game server pods from volumetric UDP attacks.",
@@ -500,7 +501,7 @@
     },
     {
       "name": "Wyatt Johnson Portfolio",
-      "category": "Hosted Platforms",
+      "category": "Platforms",
       "slug": "wyattjohnson-site",
       "tagline": "Zero-overhead static portfolio on GitHub Pages",
       "description": "This site: zero-dependency static HTML built from a single JSON source of truth with Tailwind CSS, print-ready PDF resume, and automated GitHub Actions deployment to GitHub Pages.",

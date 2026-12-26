@@ -341,8 +341,8 @@ const globalStyles = `
         .prose table { display: block; overflow-x: auto; }
         .prose pre { overflow-x: auto; }
 
-        /* ─── Executive Print Stylesheet (Clean 2-Page Executive/CIO Resume) ─── */
-        #executive-print-resume {
+        /* ─── Print Stylesheet (Clean 2-Page Resume) ─── */
+        #print-resume {
             display: none;
         }
 
@@ -364,8 +364,8 @@ const globalStyles = `
                 margin: 0 !important;
                 padding: 0 !important;
                 font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
-                font-size: 9.5pt !important;
-                line-height: 1.4 !important;
+                font-size: 9.2pt !important;
+                line-height: 1.42 !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -389,7 +389,7 @@ const globalStyles = `
                 display: none !important;
             }
 
-            #executive-print-resume {
+            #print-resume {
                 display: block !important;
                 visibility: visible !important;
                 background: #ffffff !important;
@@ -400,11 +400,16 @@ const globalStyles = `
                 width: 100% !important;
             }
 
+            #print-resume a {
+                color: inherit !important;
+                text-decoration: none !important;
+            }
+
             .print-page {
                 width: 8.5in !important;
                 min-height: 11in !important;
                 max-height: 11in !important;
-                padding: 0.5in 0.6in 0.5in 0.6in !important;
+                padding: 0.52in 0.62in !important;
                 background: #ffffff !important;
                 background-color: #ffffff !important;
                 box-sizing: border-box !important;
@@ -416,331 +421,273 @@ const globalStyles = `
                 break-before: page !important;
             }
 
-            .exec-header {
-                border-bottom: 2px solid #0f172a !important;
-                padding-bottom: 9px !important;
-                margin-bottom: 14px !important;
+            .pr-header {
+                border-bottom: 1px solid #cbd5e1 !important;
+                padding-bottom: 10px !important;
+                margin-bottom: 11px !important;
             }
 
-            .exec-header-main {
-                display: flex !important;
-                justify-content: space-between !important;
-                align-items: flex-start !important;
-            }
-
-            .exec-name-block {
-                flex: 1 !important;
-            }
-
-            .exec-name {
+            .pr-name {
                 font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif !important;
-                font-size: 24pt !important;
-                font-weight: 800 !important;
+                font-size: 21pt !important;
+                font-weight: 700 !important;
                 color: #0f172a !important;
-                letter-spacing: -0.025em !important;
-                text-transform: uppercase !important;
+                letter-spacing: -0.02em !important;
                 margin: 0 !important;
-                line-height: 1.05 !important;
+                line-height: 1.1 !important;
             }
 
-            .exec-title-primary {
-                font-size: 11pt !important;
-                font-weight: 700 !important;
-                color: #0369a1 !important;
-                letter-spacing: 0.04em !important;
-                text-transform: uppercase !important;
-                margin-top: 4px !important;
-            }
-
-            .exec-title-secondary {
-                font-size: 9pt !important;
-                font-weight: 500 !important;
-                color: #475569 !important;
-                letter-spacing: 0.015em !important;
-                margin-top: 2px !important;
-            }
-
-            .exec-header-aside {
-                text-align: right !important;
-                white-space: nowrap !important;
-                margin-left: 20px !important;
-            }
-
-            .exec-location {
-                font-family: ui-monospace, Menlo, Consolas, monospace !important;
-                font-size: 10pt !important;
-                font-weight: 700 !important;
-                color: #0f172a !important;
-            }
-
-            .exec-site {
-                font-family: ui-monospace, Menlo, Consolas, monospace !important;
-                font-size: 9pt !important;
-                font-weight: 500 !important;
-                color: #0369a1 !important;
-                margin-top: 2px !important;
-            }
-
-            .exec-contact-strip {
+            .pr-subtitle {
                 display: flex !important;
-                flex-wrap: wrap !important;
                 align-items: center !important;
-                gap: 12px !important;
-                margin-top: 9px !important;
-                padding-top: 6px !important;
-                border-top: 1px solid #e2e8f0 !important;
-                font-size: 8.8pt !important;
-                color: #334155 !important;
+                gap: 6px !important;
+                margin-top: 3px !important;
+                font-size: 10.2pt !important;
             }
 
-            .exec-contact-strip .sep {
+            .pr-role {
+                font-weight: 600 !important;
+                color: #0284c7 !important;
+            }
+
+            .pr-dot {
                 color: #94a3b8 !important;
             }
 
-            .exec-section {
-                margin-top: 14px !important;
+            .pr-header-top {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: flex-end !important;
+                gap: 16px !important;
+            }
+
+            .pr-header-right {
+                text-align: right !important;
+                white-space: nowrap !important;
+            }
+
+            .pr-loc {
+                font-size: 9.2pt !important;
+                color: #334155 !important;
+                font-weight: 500 !important;
+            }
+
+            .pr-site {
+                display: block !important;
+                margin-top: 2px !important;
+                font-size: 8.6pt !important;
+                font-weight: 500 !important;
+                color: #0284c7 !important;
+            }
+
+            .pr-links {
+                display: flex !important;
+                align-items: center !important;
+                flex-wrap: wrap !important;
+                gap: 4px 8px !important;
+                margin-top: 8px !important;
+                padding-top: 6px !important;
+                border-top: 1px solid #f1f5f9 !important;
+                font-size: 8.4pt !important;
+                color: #475569 !important;
+            }
+
+            .pr-links a {
+                color: #334155 !important;
+            }
+
+            .pr-intro {
+                font-size: 9.1pt !important;
+                line-height: 1.45 !important;
+                color: #334155 !important;
+                margin: 0 0 13px 0 !important;
+            }
+
+            .pr-section {
+                margin-top: 13px !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
 
-            .exec-heading {
+            .pr-heading {
                 font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif !important;
-                font-size: 10.5pt !important;
+                font-size: 11pt !important;
                 font-weight: 700 !important;
-                text-transform: uppercase !important;
-                letter-spacing: 0.07em !important;
+                letter-spacing: -0.01em !important;
                 color: #0f172a !important;
-                border-bottom: 1.5px solid #cbd5e1 !important;
+                border-bottom: 1px solid #e2e8f0 !important;
                 padding-bottom: 3px !important;
-                margin-bottom: 7px !important;
+                margin: 0 0 8px 0 !important;
                 page-break-after: avoid !important;
                 break-after: avoid !important;
             }
 
-            .exec-summary-body {
-                font-size: 9.2pt !important;
-                line-height: 1.42 !important;
-                color: #1e293b !important;
-                margin: 0 !important;
-                text-align: left !important;
+            .pr-skills-grid {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 7px 22px !important;
             }
 
-            .exec-skills-taxonomy {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 4px !important;
+            .pr-skill-group {
+                font-size: 8.6pt !important;
+                line-height: 1.36 !important;
             }
 
-            .exec-skill-item {
-                font-size: 8.8pt !important;
-                line-height: 1.35 !important;
-            }
-
-            .exec-skill-label {
-                font-weight: 700 !important;
+            .pr-skill-cat {
+                font-weight: 600 !important;
                 color: #0f172a !important;
             }
 
-            .exec-skill-values {
-                color: #334155 !important;
+            .pr-skill-items {
+                color: #475569 !important;
+                margin-top: 1px !important;
             }
 
-            .exec-role {
-                margin-bottom: 12px !important;
+            .pr-job {
+                margin-bottom: 11px !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
 
-            .exec-role-header {
+            .pr-job:last-child {
+                margin-bottom: 0 !important;
+            }
+
+            .pr-job-top {
                 display: flex !important;
                 justify-content: space-between !important;
                 align-items: baseline !important;
-                font-size: 10pt !important;
+                gap: 12px !important;
             }
 
-            .exec-role-lead {
-                flex: 1 !important;
-            }
-
-            .exec-role-title {
-                font-weight: 700 !important;
+            .pr-job-title {
+                font-size: 9.8pt !important;
+                font-weight: 600 !important;
                 color: #0f172a !important;
             }
 
-            .exec-role-divider {
-                color: #94a3b8 !important;
-                margin: 0 4px !important;
+            .pr-job-company {
+                font-size: 9.5pt !important;
+                font-weight: 600 !important;
+                color: #0284c7 !important;
             }
 
-            .exec-role-company {
-                font-weight: 600 !important;
-                color: #0369a1 !important;
-            }
-
-            .exec-role-meta {
-                font-family: ui-monospace, Menlo, Consolas, monospace !important;
-                font-size: 8.6pt !important;
-                font-weight: 600 !important;
-                color: #475569 !important;
+            .pr-job-meta {
+                font-size: 8.5pt !important;
+                font-weight: 500 !important;
+                color: #64748b !important;
                 white-space: nowrap !important;
-                margin-left: 12px !important;
+                font-variant-numeric: tabular-nums !important;
             }
 
-            .exec-role-overview {
+            .pr-job-summary {
                 font-size: 8.8pt !important;
-                font-style: italic !important;
+                line-height: 1.38 !important;
                 color: #334155 !important;
-                margin-top: 1.5px !important;
-                margin-bottom: 3.5px !important;
-                line-height: 1.32 !important;
+                margin: 2px 0 3px 0 !important;
             }
 
-            .exec-role-bullets {
+            .pr-job-bullets {
                 list-style-type: disc !important;
-                margin-left: 16px !important;
-                margin-top: 2px !important;
-                margin-bottom: 0 !important;
-                padding-left: 0 !important;
+                margin: 2px 0 0 15px !important;
+                padding: 0 !important;
             }
 
-            .exec-role-bullets li {
-                font-size: 8.8pt !important;
-                line-height: 1.34 !important;
-                color: #1e293b !important;
-                margin-bottom: 2.5px !important;
+            .pr-job-bullets li {
+                font-size: 8.7pt !important;
+                line-height: 1.36 !important;
+                color: #334155 !important;
+                margin-bottom: 2px !important;
             }
 
-            .exec-running-header {
+            .pr-job-bullets li::marker {
+                color: #94a3b8 !important;
+            }
+
+            .pr-page2-bar {
                 display: flex !important;
                 justify-content: space-between !important;
                 align-items: center !important;
-                border-bottom: 1.5px solid #cbd5e1 !important;
-                padding-bottom: 4px !important;
-                margin-bottom: 14px !important;
-                font-family: ui-monospace, Menlo, Consolas, monospace !important;
-                font-size: 8pt !important;
-                font-weight: 600 !important;
-                color: #64748b !important;
-                letter-spacing: 0.12em !important;
-                text-transform: uppercase !important;
+                font-size: 8.2pt !important;
+                color: #94a3b8 !important;
+                margin-bottom: 10px !important;
             }
 
-            .exec-infra-grid {
+            .pr-projects {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 8px !important;
+            }
+
+            .pr-project-top {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: baseline !important;
+                gap: 12px !important;
+            }
+
+            .pr-project-name {
+                font-size: 9.4pt !important;
+                font-weight: 600 !important;
+                color: #0f172a !important;
+            }
+
+            .pr-project-meta {
+                font-size: 8.4pt !important;
+                color: #0284c7 !important;
+                font-weight: 500 !important;
+                white-space: nowrap !important;
+            }
+
+            .pr-project-body {
+                font-size: 8.7pt !important;
+                line-height: 1.38 !important;
+                color: #334155 !important;
+                margin: 1.5px 0 0 0 !important;
+            }
+
+            .pr-edu-list {
                 display: flex !important;
                 flex-direction: column !important;
                 gap: 6px !important;
             }
 
-            .exec-infra-card {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-
-            .exec-infra-name {
-                font-size: 9.2pt !important;
-                font-weight: 700 !important;
-                color: #0f172a !important;
-            }
-
-            .exec-infra-detail {
-                font-size: 8.8pt !important;
-                line-height: 1.34 !important;
-                color: #334155 !important;
-                margin-top: 1px !important;
-                margin-bottom: 0 !important;
-            }
-
-            .exec-edu-list {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 5px !important;
-            }
-
-            .exec-edu-item {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-
-            .exec-edu-top {
+            .pr-edu-top {
                 display: flex !important;
                 justify-content: space-between !important;
                 align-items: baseline !important;
-                font-size: 9.2pt !important;
             }
 
-            .exec-edu-title {
-                font-weight: 700 !important;
+            .pr-edu-title {
+                font-size: 9.2pt !important;
+                font-weight: 600 !important;
                 color: #0f172a !important;
             }
 
-            .exec-edu-period {
-                font-family: ui-monospace, Menlo, Consolas, monospace !important;
-                font-size: 8.2pt !important;
-                font-weight: 600 !important;
+            .pr-edu-period {
+                font-size: 8.4pt !important;
+                color: #64748b !important;
+                font-weight: 500 !important;
+                font-variant-numeric: tabular-nums !important;
+            }
+
+            .pr-edu-desc {
+                font-size: 8.6pt !important;
+                line-height: 1.35 !important;
                 color: #475569 !important;
+                margin: 1px 0 0 0 !important;
             }
 
-            .exec-edu-desc {
-                font-size: 8.6pt !important;
-                line-height: 1.3 !important;
-                color: #334155 !important;
-                margin-top: 1px !important;
-                margin-bottom: 0 !important;
-            }
-
-            .exec-cred-panel {
-                display: flex !important;
-                justify-content: space-between !important;
-                align-items: center !important;
-                border: 1px solid #cbd5e1 !important;
-                background-color: #f8fafc !important;
-                padding: 9px 13px !important;
-                margin-top: 8px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-
-            .exec-cred-info {
-                flex: 1 !important;
-            }
-
-            .exec-cred-lead {
-                font-size: 8.6pt !important;
+            .pr-certs {
+                font-size: 8.8pt !important;
+                line-height: 1.4 !important;
                 color: #334155 !important;
                 margin: 0 !important;
-                line-height: 1.25 !important;
             }
 
-            .exec-cred-domains {
-                display: flex !important;
-                flex-wrap: wrap !important;
-                gap: 8px !important;
-                margin-top: 4px !important;
-                font-size: 7.8pt !important;
+            .pr-certs a {
+                color: #0284c7 !important;
                 font-weight: 600 !important;
-                color: #0369a1 !important;
-            }
-
-            .exec-cred-verification {
-                text-align: right !important;
-                margin-left: 16px !important;
-                white-space: nowrap !important;
-            }
-
-            .exec-cred-auth {
-                display: block !important;
-                font-size: 8.2pt !important;
-                font-weight: 700 !important;
-                text-transform: uppercase !important;
-                letter-spacing: 0.05em !important;
-                color: #0f172a !important;
-            }
-
-            .exec-cred-link {
-                font-family: ui-monospace, Menlo, Consolas, monospace !important;
-                font-size: 8.2pt !important;
-                font-weight: 600 !important;
-                color: #0369a1 !important;
             }
         }`;
 
@@ -1065,21 +1012,20 @@ function renderHomePage() {
 
 function renderResumeRolePrint(job) {
     return `
-                <article class="exec-role">
-                    <div class="exec-role-header">
-                        <div class="exec-role-lead">
-                            <span class="exec-role-title">${escapeHtml(job.title)}</span>
-                            <span class="exec-role-divider">&mdash;</span>
-                            <span class="exec-role-company">${escapeHtml(job.company)}</span>
+                <article class="pr-job">
+                    <div class="pr-job-top">
+                        <div>
+                            <span class="pr-job-title">${escapeHtml(job.title)}</span>
+                            <span class="pr-dot"> &middot; </span>
+                            <span class="pr-job-company">${escapeHtml(job.company)}</span>
                         </div>
-                        <div class="exec-role-meta">
-                            ${job.location ? `<span>${escapeHtml(job.location)} &middot; </span>` : ''}
-                            <span>${escapeHtml(job.period)}</span>
+                        <div class="pr-job-meta">
+                            ${job.location ? `<span>${escapeHtml(job.location)} &middot; </span>` : ''}<span>${escapeHtml(job.period)}</span>
                         </div>
                     </div>
-                    ${job.summary ? `<div class="exec-role-overview">${escapeHtml(job.summary)}</div>` : ''}
+                    ${job.summary ? `<p class="pr-job-summary">${escapeHtml(job.summary)}</p>` : ''}
                     ${job.highlights && job.highlights.length > 0 ? `
-                        <ul class="exec-role-bullets">
+                        <ul class="pr-job-bullets">
                             ${job.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
                         </ul>` : ''}
                 </article>`;
@@ -1224,126 +1170,116 @@ function renderResumePage() {
 </div>
 
 <!-- ─── Print & PDF Resume Document (2-Page Layout) ─── -->
-<div id="executive-print-resume">
-    <!-- ════════ PAGE 1: Profile, Core Competencies, Senior Operations ════════ -->
+<div id="print-resume">
+    <!-- ════════ PAGE 1 ════════ -->
     <div class="print-page print-page-1">
-        <header class="exec-header">
-            <div class="exec-header-main">
-                <div class="exec-name-block">
-                    <h1 class="exec-name">${escapeHtml(data.name)}</h1>
-                    <div class="exec-title-primary">Systems &amp; Infrastructure Engineer</div>
-                    <div class="exec-title-secondary">Enterprise Systems &middot; Hybrid Cloud &middot; Bare-Metal Kubernetes &middot; Automation</div>
+        <header class="pr-header">
+            <div class="pr-header-top">
+                <div>
+                    <h1 class="pr-name">${escapeHtml(data.name)}</h1>
+                    <div class="pr-subtitle">
+                        <span class="pr-role">${escapeHtml(data.role)}</span>
+                    </div>
                 </div>
-                <div class="exec-header-aside">
-                    <div class="exec-location">${escapeHtml(data.location)}</div>
-                    <div class="exec-site">${escapeHtml(data.baseUrl)}</div>
+                <div class="pr-header-right">
+                    <div class="pr-loc">${escapeHtml(data.location)}</div>
+                    <a class="pr-site" href="${escapeHtml(data.baseUrl)}">${escapeHtml(data.site)}</a>
                 </div>
             </div>
-            <div class="exec-contact-strip">
-                <span><strong>Portfolio:</strong> ${escapeHtml(data.site)}</span>
-                <span class="sep">&bull;</span>
-                <span><strong>LinkedIn:</strong> linkedin.com/in/wyatt-johnson-479342347</span>
-                <span class="sep">&bull;</span>
-                <span><strong>GitHub:</strong> github.com/WyattJohnsonTech</span>
-                <span class="sep">&bull;</span>
-                <span><strong>Credly:</strong> credly.com/users/wyattjohnsontech</span>
+            <div class="pr-links">
+                <a href="https://www.linkedin.com/in/wyatt-johnson-479342347/">linkedin.com/in/wyatt-johnson-479342347</a>
+                <span class="pr-dot">&middot;</span>
+                <a href="https://github.com/WyattJohnsonTech">github.com/WyattJohnsonTech</a>
+                <span class="pr-dot">&middot;</span>
+                <a href="https://www.credly.com/users/wyattjohnsontech">credly.com/users/wyattjohnsontech</a>
             </div>
         </header>
 
-        <section class="exec-section">
-            <h2 class="exec-heading">Executive Summary</h2>
-            <p class="exec-summary-body">
-                ${escapeHtml(data.executiveSummary)}
-            </p>
-        </section>
+        <p class="pr-intro">
+            ${escapeHtml(data.resumeSummary)}
+        </p>
 
-        <section class="exec-section">
-            <h2 class="exec-heading">Core Competencies &amp; Technical Proficiencies</h2>
-            <div class="exec-skills-taxonomy">
+        <section class="pr-section">
+            <h2 class="pr-heading">Skills &amp; Technologies</h2>
+            <div class="pr-skills-grid">
                 ${data.skills.map(group => `
-                    <div class="exec-skill-item">
-                        <span class="exec-skill-label">${escapeHtml(group.category)}:</span>
-                        <span class="exec-skill-values">${escapeHtml(group.skills.join(', '))}</span>
+                    <div class="pr-skill-group">
+                        <div class="pr-skill-cat">${escapeHtml(group.category)}</div>
+                        <div class="pr-skill-items">${escapeHtml(group.skills.join(' · '))}</div>
                     </div>`).join('')}
             </div>
         </section>
 
-        <section class="exec-section">
-            <h2 class="exec-heading">Professional Experience</h2>
+        <section class="pr-section">
+            <h2 class="pr-heading">Experience</h2>
             ${data.experience.slice(0, 3).map(renderResumeRolePrint).join('')}
         </section>
     </div>
 
-    <!-- ════════ PAGE 2: Experience Continued, Infrastructure Platform, Credentials ════════ -->
+    <!-- ════════ PAGE 2 ════════ -->
     <div class="print-page print-page-2 print-page-break">
-        <div class="exec-running-header">
-            <span>WYATT JOHNSON &mdash; CURRICULUM VITAE</span>
-            <span>PAGE 2 OF 2</span>
+        <div class="pr-page2-bar">
+            <span>${escapeHtml(data.name)}</span>
+            <span>Page 2</span>
         </div>
 
-        <section class="exec-section">
-            <h2 class="exec-heading">Professional Experience (Continued)</h2>
+        <section class="pr-section" style="margin-top: 0 !important;">
+            <h2 class="pr-heading">Experience (continued)</h2>
             ${data.experience.slice(3).map(renderResumeRolePrint).join('')}
         </section>
 
-        <section class="exec-section">
-            <h2 class="exec-heading">Production Systems &amp; Infrastructure Engineering</h2>
-            <div class="exec-infra-grid">
-                <div class="exec-infra-card">
-                    <div class="exec-infra-name">Bare-Metal Kubernetes &amp; Virtualization (DustBowl.Games)</div>
-                    <p class="exec-infra-detail">
-                        Founder and systems architect for production gaming and web platforms. Architected and operate an automated multi-node RKE2 Kubernetes cluster hosted on Harvester HCI bare-metal hypervisors with automated GitOps deployment workflows.
+        <section class="pr-section">
+            <h2 class="pr-heading">Projects &amp; Homelab</h2>
+            <div class="pr-projects">
+                <div>
+                    <div class="pr-project-top">
+                        <span class="pr-project-name">DustBowl.Games</span>
+                        <span class="pr-project-meta">Founder &amp; Operator &middot; dustbowl.games</span>
+                    </div>
+                    <p class="pr-project-body">
+                        Started and operate a community game server hosting platform on my own bare-metal Kubernetes cluster, handling automated server provisioning, CloudNativePG high-availability PostgreSQL backups, and low-latency WireGuard edge DDoS filtering.
                     </p>
                 </div>
-                <div class="exec-infra-card">
-                    <div class="exec-infra-name">High-Availability Storage, Clustering &amp; Ingress</div>
-                    <p class="exec-infra-detail">
-                        Engineered distributed replicated block storage via Longhorn; deployed high-availability PostgreSQL clusters with continuous WAL replication and automated failover via CloudNativePG; managed Traefik ingress with automated cert-manager TLS.
+                <div>
+                    <div class="pr-project-top">
+                        <span class="pr-project-name">Bare-Metal Kubernetes Homelab</span>
+                        <span class="pr-project-meta">6-node RKE2 &middot; Harvester HCI &middot; 60+ services</span>
+                    </div>
+                    <p class="pr-project-body">
+                        Built and maintain a 4-host Harvester HCI and 6-node RKE2 cluster (Dell PowerEdge R740xd + 3&times; Beelink mini PCs) running Longhorn distributed storage, 18 PostgreSQL clusters with nightly off-site S3 backups, ArgoCD GitOps, and Cloudflare Zero Trust ingress.
                     </p>
                 </div>
-                <div class="exec-infra-card">
-                    <div class="exec-infra-name">Automation Tooling, Perimeter Security &amp; Observability</div>
-                    <p class="exec-infra-detail">
-                        Automated infrastructure lifecycle management using PowerShell Core 7, Bash, Helm, and CI/CD pipelines. Hardened network perimeters with Cloudflare Zero Trust tunnels, SonicWall NSa firewalls, and Prometheus / Healthchecks observability.
+                <div>
+                    <div class="pr-project-top">
+                        <span class="pr-project-name">PowerShell RMM &amp; M365 Fleet Automation</span>
+                        <span class="pr-project-meta">1,000+ managed endpoints</span>
+                    </div>
+                    <p class="pr-project-body">
+                        Built modular PowerShell scripts and RMM remediation workflows for unattended Windows patching, Win32 and Intune app delivery, BitLocker key escrow, and Entra ID Conditional Access baselines.
                     </p>
                 </div>
             </div>
         </section>
 
-        <section class="exec-section">
-            <h2 class="exec-heading">Education &amp; Professional Development</h2>
-            <div class="exec-edu-list">
+        <section class="pr-section">
+            <h2 class="pr-heading">Education &amp; Background</h2>
+            <div class="pr-edu-list">
                 ${data.education.map(ed => `
-                    <div class="exec-edu-item">
-                        <div class="exec-edu-top">
-                            <span class="exec-edu-title">${escapeHtml(ed.title)}</span>
-                            <span class="exec-edu-period">${escapeHtml(ed.period)}</span>
+                    <div>
+                        <div class="pr-edu-top">
+                            <span class="pr-edu-title">${escapeHtml(ed.title)}</span>
+                            <span class="pr-edu-period">${escapeHtml(ed.period)}</span>
                         </div>
-                        ${ed.summary ? `<p class="exec-edu-desc">${escapeHtml(ed.summary)}</p>` : ''}
+                        ${ed.summary ? `<p class="pr-edu-desc">${escapeHtml(ed.summary)}</p>` : ''}
                     </div>`).join('')}
             </div>
         </section>
 
-        <section class="exec-section">
-            <h2 class="exec-heading">Verifiable Industry Credentials &amp; Badges</h2>
-            <div class="exec-cred-panel">
-                <div class="exec-cred-info">
-                    <p class="exec-cred-lead">
-                        All industry certifications, professional badges, and credentials authenticated in real time:
-                    </p>
-                    <div class="exec-cred-domains">
-                        <span>Systems Administration</span>
-                        <span>Cloud Architecture</span>
-                        <span>Enterprise Networking</span>
-                        <span>Information Security</span>
-                        <span>ITIL Operations</span>
-                    </div>
-                </div>
-                <div class="exec-cred-verification">
-                    <span class="exec-cred-auth">Credly Verified Profile</span>
-                    <span class="exec-cred-link">credly.com/users/wyattjohnsontech</span>
-                </div>
-            </div>
+        <section class="pr-section">
+            <h2 class="pr-heading">Certifications</h2>
+            <p class="pr-certs">
+                Active Microsoft, CompTIA, and vendor certifications are published on Credly: <a href="https://www.credly.com/users/wyattjohnsontech">credly.com/users/wyattjohnsontech</a>
+            </p>
         </section>
     </div>
 </div>`;
@@ -1362,27 +1298,27 @@ function renderResumePage() {
 function renderPortfolioPage() {
     const content = `
 <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <div class="max-w-3xl">
-        <h1 class="font-heading text-2xl font-bold text-white sm:text-4xl">Systems I operate</h1>
-        <p class="mt-2 text-base leading-relaxed text-slate-300">${escapeHtml(data.portfolioIntro)}</p>
-    </div>
+    <div class="border-b border-brand-line">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div class="max-w-2xl pb-1 lg:pb-5">
+                <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.portfolioTitle)}</h1>
+                <p class="mt-2.5 text-base leading-relaxed text-slate-300">${escapeHtml(data.portfolioIntro)}</p>
+            </div>
 
-    <div class="mt-5 flex flex-wrap gap-2" id="portfolio-filter-tabs" role="group" aria-label="Filter projects by category">
-        ${data.projectCategories.map(cat => {
-            const count = cat === 'All'
-                ? data.projects.length
-                : data.projects.filter(p => p.category === cat).length;
-            const isAll = cat === 'All';
-            const btnState = isAll
-                ? 'border-brand-accent bg-brand-accent/10 text-brand-accent'
-                : 'border-brand-line bg-brand-card text-slate-300';
-            return `
-            <button type="button" data-cat="${escapeHtml(cat)}" aria-pressed="${isAll ? 'true' : 'false'}"
-                    class="portfolio-filter-btn inline-flex min-h-[38px] items-center gap-1.5 border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-brand-accent/50 hover:text-white ${btnState}">
-                <span>${escapeHtml(cat)}</span>
-                <span class="font-mono text-[11px] tabular-nums opacity-75">(${count})</span>
-            </button>`;
-        }).join('')}
+            <div class="-mb-px flex items-center gap-1 overflow-x-auto sm:gap-2" id="portfolio-filter-tabs" role="group" aria-label="Filter projects by category">
+                ${data.projectCategories.map(cat => {
+                    const isAll = cat === 'All';
+                    const btnState = isAll
+                        ? 'border-brand-accent text-white'
+                        : 'border-transparent text-slate-400 hover:text-slate-200';
+                    return `
+                <button type="button" data-cat="${escapeHtml(cat)}" aria-pressed="${isAll ? 'true' : 'false'}"
+                        class="portfolio-filter-btn inline-flex min-h-[42px] shrink-0 items-center border-b-2 px-3 pb-3 pt-2 text-sm font-medium transition-colors ${btnState}">
+                    ${escapeHtml(cat)}
+                </button>`;
+                }).join('')}
+            </div>
+        </div>
     </div>
 
     <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3" id="portfolio-grid">
