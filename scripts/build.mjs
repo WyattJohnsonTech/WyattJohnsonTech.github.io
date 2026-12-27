@@ -799,16 +799,16 @@ ${jsonLd}
         <nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
             <input type="checkbox" id="nav-toggle" class="peer hidden" aria-controls="mobile-menu" aria-expanded="false" />
 
-            <div class="flex h-14 items-center justify-between gap-4">
-                <a href="/" class="shrink-0 font-heading text-base font-semibold tracking-tight text-white" aria-label="Wyatt Johnson Home">
-                    Wyatt<span class="text-brand-accent">Johnson</span>
+            <div class="flex h-16 items-center justify-between gap-6">
+                <a href="/" class="shrink-0 font-heading text-lg font-bold tracking-tight text-white transition-colors hover:text-brand-accent sm:text-[1.35rem] sm:leading-none" aria-label="Wyatt Johnson Home">
+                    ${escapeHtml(data.name)}
                 </a>
 
                 <label for="nav-toggle" id="nav-toggle-btn" class="md:hidden grid h-11 w-11 place-items-center cursor-pointer text-slate-300 hover:text-white" aria-label="Toggle navigation menu" role="button" tabindex="0">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
                 </label>
 
-                <ul class="hidden md:flex items-center gap-1">
+                <ul class="hidden md:flex items-center gap-1.5">
                     ${data.nav.map(item => {
                         if (item.external) {
                             return `
@@ -831,7 +831,7 @@ ${jsonLd}
                         </a>
                     </li>`;
                     }).join('')}
-                    <li class="ml-2">
+                    <li class="ml-2.5">
                         <a href="/contact/"${isContactActive ? ' aria-current="page"' : ''} class="${contactDesktopClasses}">
                             Contact
                         </a>
@@ -889,8 +889,10 @@ function renderHomePage() {
             <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 ${escapeHtml(data.name)}
             </h1>
-            <p class="mt-2.5 font-heading text-lg font-medium text-brand-accent sm:text-xl">
-                ${escapeHtml(data.role)} <span class="text-slate-500">·</span> <span class="text-base font-normal text-slate-400">${escapeHtml(data.location)}</span>
+            <p class="mt-2.5 flex flex-col gap-0.5 font-heading text-lg font-medium text-brand-accent sm:flex-row sm:items-baseline sm:gap-2 sm:text-xl">
+                <span>${escapeHtml(data.role)}</span>
+                <span class="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
+                <span class="font-body text-sm font-normal text-slate-400 sm:text-base">${escapeHtml(data.location)}</span>
             </p>
 
             <p class="mt-4 max-w-[56ch] text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -1039,7 +1041,11 @@ function renderResumePage() {
             </div>
             <div class="min-w-0">
                 <h1 class="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">${escapeHtml(data.name)}</h1>
-                <p class="mt-1 text-sm text-slate-400 sm:text-base">${escapeHtml(data.role)} · ${escapeHtml(data.location)}</p>
+                <p class="mt-1 flex flex-col gap-0.5 text-sm text-slate-400 sm:flex-row sm:items-baseline sm:gap-1.5 sm:text-base">
+                    <span>${escapeHtml(data.role)}</span>
+                    <span class="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
+                    <span>${escapeHtml(data.location)}</span>
+                </p>
             </div>
         </div>
         <!-- Resume Actions Bar -->
