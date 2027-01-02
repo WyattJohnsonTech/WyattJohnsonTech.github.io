@@ -67,15 +67,96 @@ function projectGlyph(key) {
             return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-14-3h.01M7 17h.01"/></svg>`;
         case 'lock':
             return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
-        case 'wrench':
-            return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.5a3.5 3.5 0 004.6 4.6l3.9 3.9a2 2 0 01-2.8 2.8l-3.9-3.9A3.5 3.5 0 015.2 8.2l2.3 2.3 2.1-2.1-2.3-2.3A3.5 3.5 0 0111 5.5z"/></svg>`;
-        case 'beaker':
-            return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5L5 18a2 2 0 002 3h10a2 2 0 002-3l-5-10V3"/></svg>`;
+        case 'shield':
+            return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3v5.4c0 4.8-3.15 9.15-7.5 10.6-4.35-1.45-7.5-5.8-7.5-10.6V6L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.2 12.2l1.9 1.9 3.8-3.9"/></svg>`;
+        case 'terminal':
+            return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 9.5L10.5 12l-3 2.5M12 14.5h4.5"/></svg>`;
+        case 'code':
+            return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 17l5-5-5-5M8 7l-5 5 5 5M13.5 5.5l-3 13"/></svg>`;
         case 'cube':
             return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`;
         default:
             return `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`;
     }
+}
+
+function renderTopologyConnector(prevCols, currCols, linkLabel) {
+    const labelSpan = linkLabel
+        ? `<span class="text-xs font-medium text-slate-400">${escapeHtml(linkLabel)}</span>`
+        : '';
+
+    const arrowSvg = `<svg class="h-4 w-4 shrink-0 text-brand-accent" fill="none" viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="0" x2="8" y2="12.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.75 9.5L8 13l3.25-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>`;
+    const singleConnector = `
+        <div class="grid w-full grid-cols-[1fr_auto_1fr] items-center py-1" aria-hidden="true">
+            <div></div>
+            ${arrowSvg}
+            <div class="pl-2.5">${labelSpan}</div>
+        </div>`;
+
+    if (prevCols === 1 && currCols === 2) {
+        return `
+        <div class="sm:hidden">${singleConnector}</div>
+        <div class="hidden sm:flex sm:flex-col sm:items-center py-0.5" aria-hidden="true">
+            <div class="grid w-full grid-cols-[1fr_auto_1fr] items-center">
+                <div></div>
+                <span class="h-3.5 w-px bg-brand-accent/60"></span>
+                <div class="pl-2.5 pb-0.5">${labelSpan}</div>
+            </div>
+            <div class="w-[calc(50%+0.375rem)] border-t border-brand-accent/55"></div>
+            <div class="grid w-full grid-cols-2 gap-3">
+                <div class="flex justify-center">${arrowSvg}</div>
+                <div class="flex justify-center">${arrowSvg}</div>
+            </div>
+        </div>`;
+    }
+
+    if (prevCols === 2 && currCols === 1) {
+        return `
+        <div class="sm:hidden">${singleConnector}</div>
+        <div class="hidden sm:flex sm:flex-col sm:items-center py-0.5" aria-hidden="true">
+            <div class="grid w-full grid-cols-2 gap-3">
+                <div class="flex justify-center"><span class="h-2.5 w-px bg-brand-accent/55"></span></div>
+                <div class="flex justify-center"><span class="h-2.5 w-px bg-brand-accent/55"></span></div>
+            </div>
+            <div class="w-[calc(50%+0.375rem)] border-t border-brand-accent/55"></div>
+            <div class="grid w-full grid-cols-[1fr_auto_1fr] items-center">
+                <div></div>
+                ${arrowSvg}
+                <div class="pl-2.5 pt-0.5">${labelSpan}</div>
+            </div>
+        </div>`;
+    }
+
+    return singleConnector;
+}
+
+function renderArchitectureFlow(flow) {
+    return `
+        <div>
+            ${flow.map((tier, idx) => {
+                const prevCols = idx > 0 ? flow[idx - 1].nodes.length : 1;
+                const currCols = tier.nodes.length;
+                const connector = idx > 0 ? renderTopologyConnector(prevCols, currCols, tier.linkLabel) : '';
+                const gridCls = currCols > 1 ? 'grid gap-3 sm:grid-cols-2' : 'grid grid-cols-1';
+
+                const nodesHtml = tier.nodes.map(node => `
+                    <div class="border border-brand-line bg-brand-darker/80 px-4 py-3">
+                        <span class="block text-xs font-semibold text-brand-accent">${escapeHtml(node.layer)}</span>
+                        <div class="mt-0.5 font-heading text-sm font-semibold text-white sm:text-[15px]">${escapeHtml(node.title)}</div>
+                        ${node.detail ? `<p class="mt-1 max-w-[66ch] text-xs leading-relaxed text-slate-300">${escapeHtml(node.detail)}</p>` : ''}
+                        ${node.items && node.items.length > 0 ? `
+                            <ul class="mt-1.5 space-y-1">
+                                ${node.items.map(it => `
+                                    <li class="flex items-start gap-2 text-xs leading-relaxed text-slate-300">
+                                        <span class="mt-1.5 h-1 w-1 shrink-0 bg-brand-accent" aria-hidden="true"></span>
+                                        <span>${escapeHtml(it)}</span>
+                                    </li>`).join('')}
+                            </ul>` : ''}
+                    </div>`).join('');
+
+                return `${connector}<div class="${gridCls}">${nodesHtml}</div>`;
+            }).join('')}
+        </div>`;
 }
 
 function projectLinkIcon(key) {
@@ -101,7 +182,7 @@ function renderProjectCard(project, { extraClass = '', headingTag = 'h3' } = {})
     function renderInner(mode) {
         const techList = project.tech || [];
         const techItems = techList
-            .map((t, idx) => `<span class="whitespace-nowrap">${escapeHtml(t)}${idx < techList.length - 1 ? '<span class="ml-1.5 text-slate-600" aria-hidden="true">·</span>' : ''}</span>`)
+            .map((t, idx) => `<span class="whitespace-nowrap">${escapeHtml(t)}${idx < techList.length - 1 ? '<span class="ml-1.5 text-slate-500" aria-hidden="true">·</span>' : ''}</span>`)
             .join('');
 
         return `
@@ -128,30 +209,36 @@ function renderProjectCard(project, { extraClass = '', headingTag = 'h3' } = {})
     }
 
     function renderModalContent(d) {
+        const sections = d.sections || [];
+        const multiSection = sections.length > 1;
+        const statsColsClass = d.stats && d.stats.length === 3
+            ? 'grid-cols-3'
+            : 'grid-cols-2 sm:grid-cols-3';
+
         return `
-        <div class="flex items-start justify-between gap-4 border-b border-brand-line p-6">
-            <div class="flex items-center gap-3">
-                <span class="grid h-11 w-11 shrink-0 place-items-center border border-brand-line bg-brand-darker text-brand-accent">
+        <div class="flex items-start justify-between gap-4 border-b border-brand-line px-5 py-4 sm:px-6 sm:py-5">
+            <div class="flex items-center gap-3.5">
+                <span class="grid h-10 w-10 shrink-0 place-items-center border border-brand-line bg-brand-darker text-brand-accent">
                     ${projectGlyph(project.icon)}
                 </span>
                 <div>
-                    <h3 id="title-${escapeHtml(modalId)}" class="font-heading text-xl font-semibold text-white">${escapeHtml(project.name)}</h3>
-                    <p class="text-sm font-medium text-brand-accent/90">${escapeHtml(d.subtitle || project.tagline)}</p>
+                    <h3 id="title-${escapeHtml(modalId)}" class="font-heading text-lg font-semibold text-white sm:text-xl">${escapeHtml(project.name)}</h3>
+                    <p class="text-xs font-medium text-brand-accent sm:text-sm">${escapeHtml(d.subtitle || project.tagline)}</p>
                 </div>
             </div>
-            <label for="${escapeHtml(modalId)}" role="button" tabindex="0" class="grid h-10 w-10 shrink-0 cursor-pointer place-items-center border border-brand-line text-slate-300 transition-colors hover:border-brand-accent/50 hover:text-white" aria-label="Close dialog">
+            <label for="${escapeHtml(modalId)}" role="button" tabindex="0" class="grid h-9 w-9 shrink-0 cursor-pointer place-items-center border border-brand-line text-slate-400 transition-colors hover:border-brand-accent/50 hover:text-white" aria-label="Close dialog">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             </label>
         </div>
 
-        <div class="max-h-[68vh] space-y-6 overflow-y-auto p-6">
-            ${d.overview ? `<p class="max-w-[65ch] text-sm leading-relaxed text-slate-300">${escapeHtml(d.overview)}</p>` : ''}
+        <div class="max-h-[76vh] space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
+            ${d.overview ? `<p class="max-w-[66ch] text-sm leading-relaxed text-slate-300">${escapeHtml(d.overview)}</p>` : ''}
 
             ${d.stats && d.stats.length > 0 ? `
-                <div class="grid grid-cols-2 gap-px border border-brand-line bg-brand-line sm:grid-cols-3">
+                <div class="grid ${statsColsClass} gap-px border border-brand-line bg-brand-line">
                     ${d.stats.map(s => `
-                        <div class="bg-brand-darker px-4 py-3.5">
-                            <p class="font-heading text-xl font-bold text-white tabular-nums">${escapeHtml(s.value)}</p>
+                        <div class="bg-brand-darker/90 px-2.5 py-2.5 sm:px-4 sm:py-3">
+                            <p class="whitespace-nowrap font-heading text-[15px] font-bold text-white tabular-nums sm:text-xl">${escapeHtml(s.value)}</p>
                             <p class="mt-0.5 text-xs text-slate-400">${escapeHtml(s.label)}</p>
                         </div>`).join('')}
                 </div>` : ''}
@@ -162,40 +249,53 @@ function renderProjectCard(project, { extraClass = '', headingTag = 'h3' } = {})
                         <img src="${escapeHtml(img)}" alt="${escapeHtml(project.name)}" loading="lazy" class="aspect-video w-full border border-brand-line object-cover" />`).join('')}
                 </div>` : ''}
 
-            ${d.architectureTopology ? `
-                <div class="space-y-2">
-                    <h4 class="font-heading text-sm font-semibold text-white">Infrastructure topology</h4>
-                    <div class="overflow-x-auto border border-brand-line bg-brand-darker p-4">
-                        <pre class="font-mono text-[11px] leading-tight text-brand-accent/90">${escapeHtml(d.architectureTopology)}</pre>
-                    </div>
+            ${d.architectureFlow && d.architectureFlow.length > 0 ? `
+                <div class="space-y-2.5">
+                    <h4 class="font-heading text-sm font-semibold text-white">System Topology</h4>
+                    ${renderArchitectureFlow(d.architectureFlow)}
                 </div>` : ''}
 
-            ${(d.sections || []).map(sec => `
-                <div class="max-w-[65ch]">
-                    <h4 class="font-heading text-sm font-semibold text-white">${escapeHtml(sec.heading)}</h4>
-                    ${sec.body ? `<p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(sec.body)}</p>` : ''}
-                    ${sec.items && sec.items.length > 0 ? `
-                        <ul class="mt-2 space-y-1.5">
-                            ${sec.items.map(it => `
-                                <li class="flex gap-2.5 text-sm leading-relaxed text-slate-300">
-                                    <svg class="mt-1 h-3.5 w-3.5 shrink-0 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                                    <span>${escapeHtml(it)}</span>
-                                </li>`).join('')}
-                        </ul>` : ''}
-                </div>`).join('')}
+            ${sections.length > 0 ? `
+                <div class="${multiSection ? 'grid gap-x-8 gap-y-6 sm:grid-cols-2' : 'space-y-5'}">
+                    ${sections.map((sec, idx) => {
+                        const spanFull = multiSection && sections.length % 2 === 1 && idx === sections.length - 1;
+                        const listGrid = spanFull && sec.items && sec.items.length > 3 ? 'grid gap-x-6 gap-y-1.5 sm:grid-cols-2' : 'space-y-1.5';
+                        return `
+                        <div class="${spanFull ? 'sm:col-span-2 border-t border-brand-line pt-5' : ''}">
+                            <h4 class="font-heading text-sm font-semibold text-white">${escapeHtml(sec.heading)}</h4>
+                            ${sec.body ? `<p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(sec.body)}</p>` : ''}
+                            ${sec.items && sec.items.length > 0 ? `
+                                <ul class="mt-2 ${listGrid}">
+                                    ${sec.items.map(it => `
+                                        <li class="flex gap-2.5 text-sm leading-relaxed text-slate-300">
+                                            <svg class="mt-1 h-3.5 w-3.5 shrink-0 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                            <span>${escapeHtml(it)}</span>
+                                        </li>`).join('')}
+                                </ul>` : ''}
+                        </div>`;
+                    }).join('')}
+                </div>` : ''}
         </div>
 
         ${d.links && d.links.length > 0 ? `
-            <div class="flex flex-wrap gap-2.5 border-t border-brand-line p-6">
-                ${d.links.map(l => `
-                    <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-brand-line bg-brand-darker px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
-                        ${projectLinkIcon(l.icon)}
-                        ${escapeHtml(l.label)}
-                    </a>`).join('')}
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-brand-line bg-brand-darker/40 px-5 py-4 sm:px-6">
+                <div class="flex flex-wrap gap-2.5">
+                    ${d.links.map(l => `
+                        <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-brand-line bg-brand-darker px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white sm:text-sm">
+                            ${projectLinkIcon(l.icon)}
+                            ${escapeHtml(l.label)}
+                        </a>`).join('')}
+                </div>
+                <label for="${escapeHtml(modalId)}" role="button" tabindex="0" class="cursor-pointer px-3 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-white">
+                    Close
+                </label>
             </div>` : ''}`;
     }
 
     if (hasDetail) {
+        const modalWidthClass = project.detail.sections && project.detail.sections.length > 1
+            ? 'max-w-4xl'
+            : 'max-w-3xl';
         return `
     <div class="contents" data-category="${escapeHtml(project.category)}" data-project-card="true">
         <input type="checkbox" id="${escapeHtml(modalId)}" class="peer sr-only" aria-hidden="true" tabindex="-1" />
@@ -207,7 +307,7 @@ function renderProjectCard(project, { extraClass = '', headingTag = 'h3' } = {})
         <div id="modal-${escapeHtml(modalId)}" role="dialog" aria-modal="true" aria-labelledby="title-${escapeHtml(modalId)}"
              class="fixed inset-0 z-[60] hidden items-start justify-center overflow-y-auto p-4 peer-checked:flex sm:p-6">
             <label for="${escapeHtml(modalId)}" role="button" tabindex="0" class="fixed inset-0 cursor-pointer bg-black/75 backdrop-blur-sm" aria-label="Close details"></label>
-            <div class="relative z-10 my-6 w-full min-w-0 max-w-5xl xl:max-w-6xl border border-brand-line bg-brand-card shadow-2xl shadow-black/80">
+            <div data-modal-panel="true" tabindex="-1" class="relative z-10 my-6 w-full min-w-0 ${modalWidthClass} border border-brand-line bg-brand-card shadow-2xl shadow-black/80 focus:outline-none">
                 ${renderModalContent(project.detail)}
             </div>
         </div>
@@ -336,9 +436,12 @@ const globalStyles = `
         ::-webkit-scrollbar-track { background: #070a11; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); }
         ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
-        a:focus-visible, button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible {
+        a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
             outline: 2px solid #38bdf8;
             outline-offset: 2px;
+        }
+        [data-modal-panel="true"]:focus {
+            outline: none;
         }
         .prose table { display: block; overflow-x: auto; }
         .prose pre { overflow-x: auto; }
@@ -1068,32 +1171,51 @@ function renderResumePage() {
         </div>
     </div>
 
-    <!-- Summary -->
-    <div class="py-6">
-        <p class="max-w-[62ch] text-base leading-relaxed text-slate-300">${escapeHtml(data.shortBio)}</p>
+    <!-- Lead Split: Summary + 2x2 Operational Metrics (Equal Edges) -->
+    <div class="grid gap-8 border-b border-brand-line py-8 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12">
+        <div>
+            <p class="max-w-[62ch] text-base leading-relaxed text-slate-200">${escapeHtml(data.resumeSummary)}</p>
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-400">
+                <a href="https://www.linkedin.com/in/wyatt-johnson-479342347/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 transition-colors hover:text-brand-accent">
+                    ${socialIcon('linkedin', 'h-3.5 w-3.5')}
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/WyattJohnsonTech" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 transition-colors hover:text-brand-accent">
+                    ${socialIcon('github', 'h-3.5 w-3.5')}
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.credly.com/users/wyattjohnsontech" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 transition-colors hover:text-brand-accent">
+                    ${socialIcon('credly', 'h-3.5 w-3.5')}
+                    <span>Credly Badges</span>
+                </a>
+                <a href="https://dustbowl.games" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 transition-colors hover:text-brand-accent">
+                    ${socialIcon('dustbowl', 'h-3.5 w-3.5')}
+                    <span>DustBowl.Games</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-px border border-brand-line bg-brand-line">
+            ${data.metrics.map(m => `
+                <div class="bg-brand-card/80 p-4 sm:p-5">
+                    <span class="block font-heading text-2xl font-bold tracking-tight text-white tabular-nums sm:text-3xl">${escapeHtml(m.value)}</span>
+                    <span class="mt-1 block text-xs font-semibold text-brand-accent sm:text-sm">${escapeHtml(m.label)}</span>
+                    <p class="mt-1 text-xs leading-relaxed text-slate-400">${escapeHtml(m.sub)}</p>
+                </div>`).join('')}
+        </div>
     </div>
 
-    <!-- Operational Highlights / Metrics Strip -->
-    <div class="grid grid-cols-2 gap-px border border-brand-line bg-brand-line sm:grid-cols-4 print:grid-cols-4">
-        ${data.metrics.map(m => `
-            <div class="bg-brand-card/80 p-5">
-                <span class="block font-heading text-2xl font-bold tracking-tight text-white tabular-nums sm:text-3xl">${escapeHtml(m.value)}</span>
-                <span class="mt-1 block text-sm font-medium text-brand-accent">${escapeHtml(m.label)}</span>
-                <p class="mt-1.5 text-xs leading-relaxed text-slate-400">${escapeHtml(m.sub)}</p>
-            </div>`).join('')}
-    </div>
-
-    <!-- Experience timeline -->
-    <div class="mt-12">
+    <!-- Experience Timeline (Unified 220px | 1fr Spine) -->
+    <div class="mt-10">
         <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Experience</h2>
         <div class="mt-4 divide-y divide-brand-line border-t border-brand-line">
             ${data.experience.map(job => `
-                <article class="grid gap-2 py-6 md:grid-cols-[190px_1fr] md:gap-8">
+                <article class="grid gap-2 py-6 md:grid-cols-[220px_1fr] md:gap-10">
                     <div class="text-xs text-slate-400 tabular-nums">
-                        <div class="font-medium text-slate-200">${escapeHtml(job.period)}</div>
+                        <div class="text-sm font-medium text-slate-200">${escapeHtml(job.period)}</div>
                         ${job.location ? `<div class="mt-0.5 text-slate-400">${escapeHtml(job.location)}</div>` : ''}
                     </div>
-                    <div class="max-w-[33rem]">
+                    <div class="max-w-[66ch]">
                         <h3 class="font-heading text-lg font-semibold text-white">${escapeHtml(job.title)}</h3>
                         <p class="text-sm font-medium text-brand-accent">${escapeHtml(job.company)}</p>
                         ${job.summary ? `<p class="mt-2 text-sm leading-relaxed text-slate-300">${escapeHtml(job.summary)}</p>` : ''}
@@ -1106,59 +1228,67 @@ function renderResumePage() {
         </div>
     </div>
 
-    <!-- Skills grid (Distilled typographic columns, no stacked boxes) -->
+    <!-- Skills & Technologies (Unified 220px | 1fr Specification Ledger) -->
     <div class="mt-12">
         <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Skills &amp; Technologies</h2>
-        <div class="mt-4 grid gap-x-10 gap-y-6 border-t border-brand-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-4 divide-y divide-brand-line border-y border-brand-line">
             ${data.skills.map(group => `
-                <div>
-                    <h3 class="font-heading text-base font-semibold text-white">${escapeHtml(group.category)}</h3>
-                    <p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(group.skills.join(' · '))}</p>
-                </div>`).join('')}
-        </div>
-    </div>
-
-    <!-- Education / development -->
-    <div class="mt-12">
-        <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Education &amp; Background</h2>
-        <div class="mt-4 grid gap-8 border-t border-brand-line pt-6 md:grid-cols-3">
-            ${data.education.map(ed => `
-                <div>
-                    <div class="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 class="font-heading text-base font-semibold text-white">${escapeHtml(ed.title)}</h3>
-                        <span class="text-xs font-medium text-brand-accent tabular-nums">${escapeHtml(ed.period)}</span>
+                <div class="grid gap-2.5 py-4 md:grid-cols-[220px_1fr] md:items-baseline md:gap-10">
+                    <h3 class="font-heading text-sm font-semibold text-white sm:text-base">${escapeHtml(group.category)}</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${group.skills.map(skill => `
+                            <span class="inline-flex items-center border border-brand-line bg-brand-card/65 px-2.5 py-1 text-xs font-medium text-slate-200">${escapeHtml(skill)}</span>`).join('')}
                     </div>
-                    ${ed.summary ? `<p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(ed.summary)}</p>` : ''}
                 </div>`).join('')}
         </div>
     </div>
 
-    <!-- Closing Row: Credentials & Portfolio -->
-    <div class="mt-12 grid gap-8 border-t border-brand-line pt-8 md:grid-cols-2">
-        <div class="flex flex-col justify-between gap-4">
-            <div class="max-w-[52ch]">
-                <h2 class="font-heading text-lg font-semibold text-white">Certifications &amp; Badges</h2>
-                <p class="mt-1.5 text-sm leading-relaxed text-slate-400">
-                    Active industry certifications published and verifiable on Credly for Microsoft, CompTIA, and vendor credentials.
-                </p>
+    <!-- Education & Credentials (Unified 220px | 1fr Ledger) -->
+    <div class="mt-12">
+        <h2 class="font-heading text-xl font-semibold text-white sm:text-2xl">Education &amp; Credentials</h2>
+        <div class="mt-4 divide-y divide-brand-line border-y border-brand-line">
+            ${data.education.map(ed => `
+                <div class="grid gap-2 py-5 md:grid-cols-[220px_1fr] md:gap-10">
+                    <div class="text-sm font-medium text-slate-200 tabular-nums">${escapeHtml(ed.period)}</div>
+                    <div class="max-w-[66ch]">
+                        <h3 class="font-heading text-base font-semibold text-white">${escapeHtml(ed.title)}</h3>
+                        ${ed.summary ? `<p class="mt-1 text-sm leading-relaxed text-slate-400">${escapeHtml(ed.summary)}</p>` : ''}
+                    </div>
+                </div>`).join('')}
+            <div class="grid gap-2 py-5 md:grid-cols-[220px_1fr] md:gap-10">
+                <div>
+                    <div class="text-sm font-medium text-slate-200">Active Credentials</div>
+                    <div class="mt-0.5 text-xs text-slate-400">Verified via Credly</div>
+                </div>
+                <div class="max-w-[66ch]">
+                    <h3 class="font-heading text-base font-semibold text-white">Industry Certifications &amp; Digital Badges</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-slate-400">
+                        Active Microsoft, CompTIA, and vendor infrastructure certifications published with public verification links.
+                    </p>
+                    <a href="https://www.credly.com/users/wyattjohnsontech" target="_blank" rel="noopener"
+                       class="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent transition-colors hover:text-brand-accent-hover">
+                        <span>View verified badges on Credly</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
-            <a href="https://www.credly.com/users/wyattjohnsontech" target="_blank" rel="noopener"
-               class="inline-flex min-h-[40px] items-center gap-2 self-start border border-brand-line bg-brand-card px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/60 hover:text-white">
-                <span>View Verified Badges on Credly</span>
-                <svg class="h-4 w-4 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-            </a>
         </div>
+    </div>
 
-        <div class="flex flex-col justify-between gap-4">
-            <div class="max-w-[52ch]">
-                <h2 class="font-heading text-lg font-semibold text-white">Projects &amp; Infrastructure</h2>
-                <p class="mt-1.5 text-sm leading-relaxed text-slate-400">
-                    ${escapeHtml(data.resumePortfolioCtaBody)}
-                </p>
-            </div>
+    <!-- Closing Portfolio Strip -->
+    <div class="mt-10 flex flex-col gap-5 pt-2 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-[58ch]">
+            <h2 class="font-heading text-xl font-bold text-white sm:text-2xl">${escapeHtml(data.resumePortfolioCtaTitle)}</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-400 sm:text-base">${escapeHtml(data.resumePortfolioCtaBody)}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 shrink-0">
             <a href="/portfolio/"
-               class="inline-flex min-h-[40px] items-center gap-2 self-start bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
-                <span>Explore Projects &amp; Infrastructure →</span>
+               class="inline-flex min-h-[42px] items-center justify-center bg-brand-accent px-5 py-2.5 text-sm font-semibold text-brand-darker transition-colors hover:bg-brand-accent-hover">
+                Explore Portfolio →
+            </a>
+            <a href="/contact/"
+               class="inline-flex min-h-[42px] items-center justify-center border border-brand-line bg-brand-card px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-accent/50 hover:text-white">
+                Get in Touch
             </a>
         </div>
     </div>

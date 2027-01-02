@@ -73,7 +73,17 @@
         }
     }
 
-    // ─── Modal Keyboard & Accessibility Handlers ──────────────────
+    // ─── Input Modality Tracker & Modal Accessibility ────────────
+    var lastInputWasKeyboard = false;
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') {
+            lastInputWasKeyboard = true;
+        }
+    }, true);
+    document.addEventListener('pointerdown', function () {
+        lastInputWasKeyboard = false;
+    }, true);
+
     function syncModalState(checkbox) {
         var id = checkbox.id;
         var trigger = document.querySelector('label[for="' + id + '"][aria-haspopup="dialog"]');
@@ -86,13 +96,25 @@
         if (checkbox.checked) {
             var modal = document.getElementById('modal-' + id);
             if (modal) {
-                var closeBtn = modal.querySelector('label[aria-label="Close dialog"]');
-                if (closeBtn) {
-                    setTimeout(function () { closeBtn.focus(); }, 20);
+                var target = lastInputWasKeyboard
+                    ? modal.querySelector('label[aria-label="Close dialog"]')
+                    : (modal.querySelector('[data-modal-panel="true"]') || modal);
+                if (target) {
+                    setTimeout(function () { target.focus({ preventScroll: true }); }, 20);
                 }
             }
-        } else if (trigger) {
-            trigger.focus();
+        } else if (trigger && lastInputWasKeyboard) {
+            trigger.focus({ preventScroll: true });
+        }
+    }
+
+    function openHashModal() {
+        var hash = window.location.hash ? window.location.hash.slice(1) : '';
+        if (!hash || hash.indexOf('project-') !== 0) return;
+        var cb = document.getElementById(hash);
+        if (cb && cb.type === 'checkbox' && !cb.checked) {
+            cb.checked = true;
+            syncModalState(cb);
         }
     }
 
@@ -142,6 +164,8 @@
         initPortfolioFilter();
         initMobileNav();
         initModalKeyHandlers();
+        openHashModal();
+        window.addEventListener('hashchange', openHashModal);
     }
 
     if (document.readyState === 'loading') {

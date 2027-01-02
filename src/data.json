@@ -5,7 +5,7 @@
   "name": "Wyatt Johnson",
   "role": "Infrastructure & Automation Engineer",
   "location": "Hickory, NC",
-  "version": "20261226.7",
+  "version": "20270101.1",
   "photo": "/images/wyatt.jpg",
   "photoAlt": "Wyatt Johnson",
   "tagline": "I run and automate the systems behind small businesses and DustBowl.Games, from Microsoft 365 and client networks to Kubernetes.",
@@ -48,8 +48,8 @@
       "detail": "No email address or web form is published on this site to prevent scraping. LinkedIn messages are reviewed directly."
     }
   ],
-  "resumePortfolioCtaTitle": "See the live systems behind the résumé.",
-  "resumePortfolioCtaBody": "The portfolio documents the infrastructure I operate — including cluster architecture, automation tooling, and operational scale.",
+  "resumePortfolioCtaTitle": "Projects & Live Infrastructure",
+  "resumePortfolioCtaBody": "Explore system architecture diagrams, bare-metal Kubernetes hardware specs, and PowerShell fleet automation workloads.",
   "roles": [
     "Systems Administration",
     "Network Engineering",
@@ -294,10 +294,55 @@
           { "value": "15+", "label": "Active Game Nodes" },
           { "value": "HA", "label": "PostgreSQL DB" }
         ],
-        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│      Cloudflare Edge Proxy / WireGuard UDP Filter       │\n└────────────────────────────┬────────────────────────────┘\n                             │\n┌────────────────────────────▼────────────────────────────┐\n│   Traefik Sticky Ingress (Sticky SignalR + TCP/UDP)     │\n└───────────────┬─────────────────────────┬───────────────┘\n                │                         │\n  ┌─────────────▼─────────────┐     ┌─────▼─────────────────────┐\n  │  Blazor Server Frontend   │     │  Game Server Deployments  │\n  │  (Static SSR + SignalR)   │     │  (Pterodactyl Wings Nodes)│\n  └─────────────┬─────────────┘     └─────┬─────────────────────┘\n                │                         │\n┌───────────────▼─────────────────────────▼───────────────┐\n│ CloudNativePG High-Availability PostgreSQL Cluster      │\n│ Longhorn Persistent Volumes + Automated S3 Snapshots    │\n└─────────────────────────────────────────────────────────┘",
+        "architectureFlow": [
+          {
+            "nodes": [
+              {
+                "layer": "Edge Shield",
+                "title": "Cloudflare Edge Proxy & WireGuard UDP Filter",
+                "detail": "Volumetric packet filtering and encrypted edge transit before cluster ingress"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Filtered HTTPS & UDP Transit",
+            "nodes": [
+              {
+                "layer": "Cluster Ingress",
+                "title": "Traefik Sticky Ingress Controller",
+                "detail": "Stateful SignalR session affinity alongside dedicated TCP/UDP game entrypoints"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Workload Routing",
+            "nodes": [
+              {
+                "layer": "Web Control Plane",
+                "title": "Blazor Server Frontend",
+                "detail": "Static SSR & real-time SignalR player dashboards"
+              },
+              {
+                "layer": "Game Compute",
+                "title": "Dedicated Game Server Nodes",
+                "detail": "Containerized multiplayer instances (Pterodactyl Wings)"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Persistent State & Snapshots",
+            "nodes": [
+              {
+                "layer": "Data & Storage",
+                "title": "CloudNativePG HA PostgreSQL · Longhorn NVMe Volumes",
+                "detail": "Streaming database replication, automated failover, and nightly off-site S3 backups"
+              }
+            ]
+          }
+        ],
         "sections": [
           {
-            "heading": "Architecture highlights",
+            "heading": "Architecture Highlights",
             "items": [
               "Blazor Server frontend with sticky-cookie Traefik ingress for stateful game dashboards",
               "CloudNativePG PostgreSQL high-availability database cluster with automated failover",
@@ -330,7 +375,52 @@
           { "value": "18", "label": "Postgres clusters" },
           { "value": "98%", "label": "Uptime SLA" }
         ],
-        "architectureTopology": "┌─────────────────────────────────────────────────────────────────┐\n│                    Cloudflare Edge / Tunnel                     │\n└───────────────────────────────┬─────────────────────────────────┘\n                                │ (Zero Inbound Open Ports)\n┌───────────────────────────────▼─────────────────────────────────┐\n│              MetalLB L2 VIP  (kube-vip HA Control)              │\n├───────────────────────────────┬─────────────────────────────────┤\n│    Traefik Ingress Router     │   Cert-Manager TLS (Let's Enc)  │\n└───────────────┬───────────────┴─────────────────┬───────────────┘\n                │                                 │\n  ┌─────────────▼─────────────┐     ┌─────────────▼─────────────┐\n  │   RKE2 Guest Cluster      │     │    CloudNativePG (HA)     │\n  │   3 Control + 3 Worker    │     │    18 Postgres Clusters   │\n  │   60+ App Pods (Harvester)│     │    Nightly Wasabi S3 Sync │\n  └─────────────┬─────────────┘     └─────────────┬─────────────┘\n                │                                 │\n┌───────────────▼─────────────────────────────────▼───────────────┐\n│  Longhorn Distributed Block Storage (NVMe/SATA Tiered Volumes)  │\n├─────────────────────────────────────────────────────────────────┤\n│  Harvester HCI Bare-Metal Nodes (Dell R740xd + 3x Beelink EQi12)│\n└─────────────────────────────────────────────────────────────────┘",
+        "architectureFlow": [
+          {
+            "nodes": [
+              {
+                "layer": "Zero-Trust Edge",
+                "title": "Cloudflare Edge & Encrypted Tunnel",
+                "detail": "Public HTTPS ingress with zero inbound open firewall ports on premise"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Zero Inbound Open Ports",
+            "nodes": [
+              {
+                "layer": "VIP & TLS Routing",
+                "title": "MetalLB L2 VIP · kube-vip HA · Traefik + cert-manager",
+                "detail": "High-availability control-plane VIP with automated Let's Encrypt & internal PKI certificates"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Cluster Workloads",
+            "nodes": [
+              {
+                "layer": "Kubernetes Mesh",
+                "title": "6-Node RKE2 Guest Cluster",
+                "detail": "3 control-plane + 3 worker nodes hosting 60+ containerized services"
+              },
+              {
+                "layer": "Database Fleet",
+                "title": "CloudNativePG HA (18 Clusters)",
+                "detail": "Managed PostgreSQL primaries/replicas with nightly Wasabi S3 sync"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Hyperconverged Fabric",
+            "nodes": [
+              {
+                "layer": "Storage & Bare Metal",
+                "title": "Longhorn Distributed Block Storage · Harvester HCI Nodes",
+                "detail": "Tiered NVMe/SATA volumes across Dell PowerEdge R740xd + 3× Beelink EQi12 (176 cores, 448 GiB RAM)"
+              }
+            ]
+          }
+        ],
         "sections": [
           {
             "heading": "Hardware",
@@ -342,7 +432,7 @@
             ]
           },
           {
-            "heading": "Platform & orchestration",
+            "heading": "Platform & Orchestration",
             "items": [
               "Guest RKE2 Kubernetes: 3 control-plane + 3 worker nodes",
               "kube-vip HA API server with MetalLB L2 load balancing",
@@ -360,7 +450,7 @@
             ]
           },
           {
-            "heading": "Storage & data",
+            "heading": "Storage & Data",
             "items": [
               "Longhorn distributed block storage",
               "18 PostgreSQL clusters via the CloudNativePG operator",
@@ -368,7 +458,7 @@
             ]
           },
           {
-            "heading": "Networking & access",
+            "heading": "Networking & Access",
             "items": [
               "VLAN-segmented network with dual Pi-hole DNS (HA, DNS-over-HTTPS)",
               "Cloudflare Tunnel for public HTTP/S with zero inbound ports",
@@ -376,7 +466,7 @@
             ]
           },
           {
-            "heading": "Observability & security",
+            "heading": "Observability & Security",
             "items": [
               "Prometheus + Grafana, InfluxDB, and Beszel host monitoring",
               "Public uptime monitoring via Uptime Kuma",
@@ -385,7 +475,7 @@
             ]
           },
           {
-            "heading": "What it runs",
+            "heading": "Workloads Hosted",
             "body": "60+ containerized services spanning public, personal, and platform workloads:",
             "items": [
               "Public sites: dustbowl.games and related web services",
@@ -409,7 +499,7 @@
       "tagline": "Automated fleet maintenance & compliance",
       "description": "Custom PowerShell automation modules and RMM workflows managing patch compliance, software delivery, and automated remediation across 1,000+ endpoints.",
       "tech": ["PowerShell", "RMM", "Intune", "Win32 App Packaging", "ITIL"],
-      "icon": "wrench",
+      "icon": "terminal",
       "detail": {
         "subtitle": "Fleet-scale PowerShell & RMM automation",
         "overview": "Engineered automated toolsets and remediation pipelines that maintain rigorous patch compliance, zero-touch third-party software updates, and self-healing endpoints across a 1,000+ machine fleet.",
@@ -418,10 +508,44 @@
           { "value": "98%+", "label": "Patch Compliance" },
           { "value": "Zero-Touch", "label": "Deployment Model" }
         ],
-        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│        RMM Central Management & Trigger Engine          │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Signed PS Script Modules)\n┌────────────────────────────▼────────────────────────────┐\n│         Target Fleet: Windows Workstations & Servers    │\n├─────────────────────────────────────────────────────────┤\n│  • Automated OS Patching & Kernel Reboot Scheduling     │\n│  • Dynamic Winget / Chocolatey App Packaging & Sync     │\n│  • Self-Healing Service Watchdogs & Event Log Auditing  │\n└────────────────────────────┬────────────────────────────┘\n                             │\n┌────────────────────────────▼────────────────────────────┐\n│      Telemetry, ITIL Change Audit & Compliance Reports  │\n└─────────────────────────────────────────────────────────┘",
+        "architectureFlow": [
+          {
+            "nodes": [
+              {
+                "layer": "Orchestration",
+                "title": "RMM Central Management & Policy Engine",
+                "detail": "Maintenance window scheduling, dynamic targeting, and automated remediation triggers"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Signed PowerShell Script Modules",
+            "nodes": [
+              {
+                "layer": "Managed Fleet (1,000+ Endpoints)",
+                "title": "Windows Workstations & Domain Servers",
+                "items": [
+                  "Automated OS patching & maintenance-window reboot scheduling",
+                  "Dynamic WinGet / Win32 app packaging & silent version sync",
+                  "Self-healing service watchdogs, EDR checks & BitLocker key escrow"
+                ]
+              }
+            ]
+          },
+          {
+            "linkLabel": "Execution Telemetry",
+            "nodes": [
+              {
+                "layer": "Audit & Governance",
+                "title": "ITIL Change Audit & CIS Compliance Reporting",
+                "detail": "Centralized patch SLA verification, drift alerts, and client compliance reports"
+              }
+            ]
+          }
+        ],
         "sections": [
           {
-            "heading": "Core capabilities",
+            "heading": "Core Capabilities",
             "items": [
               "Modular PowerShell libraries for unattended maintenance windows and automated reboot suppression",
               "Continuous EDR agent enforcement and vulnerability remediation scripts",
@@ -450,7 +574,42 @@
           { "value": "CIS L1/L2", "label": "Security Baseline" },
           { "value": "MDM/MAM", "label": "Device Compliance" }
         ],
-        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│        Microsoft Entra ID (Azure AD) Identity Core      │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Conditional Access Policies)\n┌────────────────────────────▼────────────────────────────┐\n│   MFA / FIDO2 Authentication + Compliant Device Check   │\n└────────────┬─────────────────────────────┬──────────────┘\n             │                             │\n ┌───────────▼─────────────┐   ┌───────────▼─────────────┐\n │  Intune Autopilot / MDM │   │ Defender for Endpoint   │\n │  Enforced Encryption    │   │ Real-Time Threat EDR    │\n └─────────────────────────┘   └─────────────────────────┘",
+        "architectureFlow": [
+          {
+            "nodes": [
+              {
+                "layer": "Identity Control Plane",
+                "title": "Microsoft Entra ID Core",
+                "detail": "Centralized cloud identity, RBAC governance, and sign-in risk evaluation"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Conditional Access Policies",
+            "nodes": [
+              {
+                "layer": "Zero-Trust Policy Gate",
+                "title": "Phish-Resistant MFA / FIDO2 + Device Compliance Check",
+                "detail": "Verifies strong authentication and healthy device posture prior to session issuance"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Enforced Endpoint & Mail Posture",
+            "nodes": [
+              {
+                "layer": "Device Management",
+                "title": "Intune Autopilot & MDM",
+                "detail": "Zero-touch enrollment, enforced BitLocker, and CIS L1/L2 baselines"
+              },
+              {
+                "layer": "Threat Protection",
+                "title": "Defender for Endpoint & Exchange",
+                "detail": "Real-time EDR telemetry with DKIM, DMARC, and anti-phishing policies"
+              }
+            ]
+          }
+        ],
         "sections": [
           {
             "heading": "Security Architecture",
@@ -473,7 +632,7 @@
       "tagline": "Low-latency game traffic shielding",
       "description": "Dedicated high-bandwidth edge node running WireGuard encapsulation with eBPF/XDP packet filtering to shield downstream game server pods from volumetric UDP attacks.",
       "tech": ["WireGuard", "Linux", "eBPF / XDP", "BGP", "Kubernetes"],
-      "icon": "beaker",
+      "icon": "shield",
       "detail": {
         "subtitle": "High-performance edge proxy & DDoS mitigation",
         "overview": "To provide resilient UDP routing for competitive multiplayer game servers hosted on Kubernetes, an edge proxy forwards filtered UDP packets over encrypted WireGuard tunnels directly into the cluster worker overlay.",
@@ -482,7 +641,37 @@
           { "value": "10 Gbps", "label": "Edge Ingress" },
           { "value": "100%", "label": "Encrypted Tunnel" }
         ],
-        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│              Public Internet UDP Game Traffic           │\n└────────────────────────────┬────────────────────────────┘\n                             │\n┌────────────────────────────▼────────────────────────────┐\n│      Edge Shield Node: eBPF / XDP Rate-Limiting Filter  │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Point-to-Point WireGuard Tunnel)\n┌────────────────────────────▼────────────────────────────┐\n│      Bare-Metal Kubernetes Worker Node (RKE2)           │\n│      Pterodactyl Game Server Pods (Dedicated Ports)     │\n└─────────────────────────────────────────────────────────┘",
+        "architectureFlow": [
+          {
+            "nodes": [
+              {
+                "layer": "Inbound Transit",
+                "title": "Public Internet UDP Game Traffic",
+                "detail": "Multiplayer client packets routed to dedicated 10 Gbps external shield IP"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Line-Rate Packet Ingress",
+            "nodes": [
+              {
+                "layer": "Edge Shield Node",
+                "title": "eBPF / XDP Rate-Limiting & Packet Filter",
+                "detail": "Kernel-level inspection dropping volumetric & malformed UDP floods before userspace"
+              }
+            ]
+          },
+          {
+            "linkLabel": "Point-to-Point WireGuard Tunnel",
+            "nodes": [
+              {
+                "layer": "Cluster Workload Overlay",
+                "title": "Bare-Metal RKE2 Worker Node · Pterodactyl Game Pods",
+                "detail": "Isolated WireGuard peer mesh forwarding clean traffic directly to dedicated game ports"
+              }
+            ]
+          }
+        ],
         "sections": [
           {
             "heading": "Implementation Details",
@@ -505,7 +694,7 @@
       "tagline": "Zero-overhead static portfolio on GitHub Pages",
       "description": "This site: zero-dependency static HTML built from a single JSON source of truth with Tailwind CSS, print-ready PDF resume, and automated GitHub Actions deployment to GitHub Pages.",
       "tech": ["HTML5", "Tailwind CSS", "Node.js", "GitHub Actions", "GitHub Pages"],
-      "icon": "cube",
+      "icon": "code",
       "detail": {
         "subtitle": "Static architecture on GitHub Pages",
         "overview": "Wyatt Johnson's portfolio and resume site runs on GitHub Pages with zero runtime servers, containers, or databases. A lightweight zero-dependency Node build compiles a single JSON data model into static HTML routes, sitemap metadata, and a print-ready 2-page PDF resume.",
@@ -514,7 +703,31 @@
           { "value": "0", "label": "Server Overhead" },
           { "value": "CI/CD", "label": "GitHub Actions" }
         ],
-        "architectureTopology": "┌─────────────────────────────────────────────────────────┐\n│        GitHub Git Push  →  GitHub Actions Workflow      │\n└────────────────────────────┬────────────────────────────┘\n                             │ (Build: node scripts/build.mjs)\n┌────────────────────────────▼────────────────────────────┐\n│           GitHub Pages Global CDN (HTTPS / Edge)        │\n├─────────────────────────────────────────────────────────┤\n│  • Single JSON Source of Truth (src/data.json)          │\n│  • Static HTML + Tailwind CSS + 2-Page Print PDF Resume │\n│  • Custom 404.html, Sitemap XML & Zero Server Overhead  │\n└─────────────────────────────────────────────────────────┘",
+        "architectureFlow": [
+          {
+            "nodes": [
+              {
+                "layer": "Source & Build",
+                "title": "Single JSON Data Model → Zero-Dependency Static Generator",
+                "detail": "Compiles src/data.json via scripts/build.mjs into static routes, metadata, and PDF assets"
+              }
+            ]
+          },
+          {
+            "linkLabel": "GitHub Actions Workflow (pages.yml)",
+            "nodes": [
+              {
+                "layer": "Global Edge CDN",
+                "title": "GitHub Pages Static Hosting (HTTPS)",
+                "items": [
+                  "Zero runtime compute, containers, or database attack surface",
+                  "Print-calibrated 2-page PDF resume & accessible architecture views",
+                  "Custom 404 route, XML sitemap, and structured JSON-LD schema"
+                ]
+              }
+            ]
+          }
+        ],
         "sections": [
           {
             "heading": "Key Highlights",
